@@ -6,9 +6,9 @@
 <title>Hostel Mess Board</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3ef;--card:#fff;--ink:#1b2a25;--mut:#5a6b64;--line:#d5dfd9;--g:#1f6b4f;--gt:#fff;--y:#f4b22e;--r:#d4402a;--soft:#e1eae4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1916;--card:#17241f;--ink:#e8f0ec;--mut:#9bb0a7;--line:#2a3b34;--g:#4cc38f;--gt:#08231a;--r:#ff7a63;--soft:#1f3029}}
-:root[data-theme="dark"]{--bg:#0f1916;--card:#17241f;--ink:#e8f0ec;--mut:#9bb0a7;--line:#2a3b34;--g:#4cc38f;--gt:#08231a;--r:#ff7a63;--soft:#1f3029}
+:root{--bg:#eef3ef;--card:#fff;--ink:#1b2a25;--mut:#5a6b64;--line:#d5dfd9;--g:#1f6b4f;--gt:#fff;--y:#f4b22e;--r:#d4402a;--soft:#e1eae4;--sh:0 2px 6px rgba(15,35,28,.07);--sh2:0 6px 16px rgba(15,35,28,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1916;--card:#17241f;--ink:#e8f0ec;--mut:#9bb0a7;--line:#2a3b34;--g:#4cc38f;--gt:#08231a;--r:#ff7a63;--soft:#1f3029;--sh:0 2px 8px rgba(0,0,0,.32);--sh2:0 8px 20px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#0f1916;--card:#17241f;--ink:#e8f0ec;--mut:#9bb0a7;--line:#2a3b34;--g:#4cc38f;--gt:#08231a;--r:#ff7a63;--soft:#1f3029;--sh:0 2px 8px rgba(0,0,0,.32);--sh2:0 8px 20px rgba(0,0,0,.45)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "DM Sans",system-ui,sans-serif}
@@ -19,39 +19,61 @@ button,select,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
 h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;margin:0;line-height:1.1}
 h1{font-size:2rem;font-weight:800}h2{font-size:1.3rem;margin-bottom:8px}h3{font-size:1.2rem;text-transform:capitalize}
 .mut{color:var(--mut);font-size:.88rem}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
-.ghost{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.85rem}
-.serving{background:var(--g);color:var(--gt);border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;position:relative}
+.top-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.hd-acts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icbtn{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.15);transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
+.icbtn:hover{transform:translateY(-1px);border-color:var(--g);box-shadow:var(--sh2)}
+.icbtn:active{transform:scale(.94)}
+.icbtn[aria-pressed="true"]{background:var(--soft);border-color:var(--g);color:var(--g)}
+.icbtn svg{width:19px;height:19px;display:block;pointer-events:none}
+.icbtn .dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 0 2px var(--card)}
+.ghost{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.86rem;font-weight:600;box-shadow:var(--sh);transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
+.ghost:hover{transform:translateY(-1px);border-color:var(--g);box-shadow:var(--sh2)}
+.ghost:active{transform:scale(.97)}
+.serving{background:linear-gradient(135deg,var(--g),color-mix(in srgb,var(--g) 82%,#000));color:var(--gt);border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:var(--sh2)}
 .serving strong{display:block;font:800 1.7rem/1 "Baloo 2",sans-serif;text-transform:capitalize}.serving small{opacity:.85}.serving .r{text-align:right;font-size:.9rem}
-.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font-weight:700;color:var(--mut)}
-.tabs .on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.srv-cta{margin-top:6px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:inherit;border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:700;backdrop-filter:blur(4px);transition:background .15s,transform .15s}
+.srv-cta:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:5px;border-radius:16px;margin-bottom:14px;border:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;padding:9px 8px;border-radius:11px;font-weight:700;color:var(--mut);transition:background .2s,color .2s,transform .15s,box-shadow .2s}
+.tabs button:hover:not(.on){color:var(--ink);background:rgba(128,128,128,.08)}
+.tabs .on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
-.day{flex:0 0 auto;min-width:58px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;position:relative}
-.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{flex:0 0 auto;min-width:58px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;position:relative;box-shadow:var(--sh);transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
+.day:hover:not(.on){transform:translateY(-1px);border-color:var(--g)}
+.day:active{transform:scale(.96)}
+.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:var(--sh2)}
 .td{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--y)}
-.legend{display:flex;gap:14px;align-items:center;margin:4px 0 12px}
+.legend{display:flex;gap:14px;align-items:center;margin:4px 0 12px;flex-wrap:wrap}
 .meals{display:grid;gap:12px}@media(min-width:680px){.meals,.two{grid-template-columns:1fr 1fr}}
-.meal{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--mc);border-radius:18px;padding:14px}
+.meal{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--mc);border-radius:18px;padding:14px;box-shadow:var(--sh)}
 .mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
 .dl{list-style:none;margin:0;padding:0}
 .dish{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
 .vd{display:inline-grid;place-items:center;width:14px;height:14px;border:2px solid #2e9e5b;border-radius:3px;margin-right:8px;vertical-align:-2px}
 .vd::after{content:"";width:6px;height:6px;border-radius:50%;background:#2e9e5b}.vd.nv{border-color:#c0392b}.vd.nv::after{background:#c0392b}
 .stars{display:flex;align-items:center}
-.stars button{background:none;border:0;font-size:1.3rem;line-height:1;color:var(--line);min-width:30px;min-height:32px;padding:0}
+.stars button{background:none;border:0;font-size:1.3rem;line-height:1;color:var(--line);min-width:30px;min-height:32px;padding:0;transition:transform .12s,color .15s}
+.stars button:not(:disabled):hover{transform:scale(1.18)}
 .stars button.f{color:var(--y)}.stars button:disabled{cursor:default}
 .stars:not(.done):hover button{color:var(--y)}.stars:not(.done) button:hover~button{color:var(--line)}
 .stars .mut{margin-left:4px}
 .mf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip,.seg button,.acts button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:.85rem}
+.chip,.seg button,.acts button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;font-size:.84rem;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .14s,border-color .2s,background .2s,color .2s}
+.chip:hover,.seg button:hover,.acts button:hover{border-color:var(--g);transform:translateY(-1px)}
+.chip:active,.seg button:active,.acts button:active{transform:scale(.96)}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg{display:flex;align-items:center;gap:4px;font-size:.85rem;font-weight:700}
 .seg button{text-transform:capitalize;padding:5px 10px}.seg button.on{background:var(--g);color:var(--gt);border-color:var(--g)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
 .card textarea,.card select,.card input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);margin-top:6px}
-.btn{background:var(--g);color:var(--gt);border:0;border-radius:12px;padding:10px 18px;font-weight:700;transition:transform .2s}
-.row{display:flex;gap:12px;align-items:center;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(180deg,color-mix(in srgb,var(--g) 92%,#fff),var(--g));color:var(--gt);border:1px solid color-mix(in srgb,var(--g) 85%,#000);border-radius:12px;padding:10px 18px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .16s,filter .2s,box-shadow .2s}
+.btn:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn svg,.ghost svg{width:16px;height:16px;flex:0 0 auto}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .ok{font-weight:700;color:var(--g)}
 .nt{padding:8px 0;border-bottom:1px dashed var(--line)}.nt:last-child{border:0}
 .cm{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}.cm p{margin:2px 0 0}.cm.done p{text-decoration:line-through;color:var(--mut)}
@@ -60,13 +82,13 @@ ul.pl{list-style:none;padding:0;margin:0}
 .ct{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);color:inherit;text-decoration:none}.ct b{color:var(--g);font-size:1.1rem}
 .two{display:grid;gap:12px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:.82rem;color:var(--mut)}.tile b{display:block;font:800 1.7rem/1.1 "Baloo 2",sans-serif;color:var(--ink)}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:.82rem;color:var(--mut);box-shadow:var(--sh)}.tile b{display:block;font:800 1.7rem/1.1 "Baloo 2",sans-serif;color:var(--ink)}
 .bar{display:grid;grid-template-columns:minmax(84px,1.2fr) 3fr 48px;gap:8px;align-items:center;padding:4px 0;font-size:.88rem}
 .track{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;display:flex}.track b{display:block;height:100%;background:var(--g)}
 .track .s{background:var(--y)}.track .l{background:var(--r)}
 .tom{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
 .fig{display:flex;flex-direction:column;align-items:center;pointer-events:auto;animation:bob 3.4s ease-in-out infinite;user-select:none}
-.bub{max-width:min(210px,52vw);background:var(--card);border:2px solid var(--ink);border-radius:14px 14px 4px 14px;padding:8px 11px;font-size:.85rem;line-height:1.35;margin-bottom:88px;opacity:0;transform:translateY(5px);transition:.3s}.bub.v{opacity:1;transform:none}
+.bub{max-width:min(210px,52vw);background:var(--card);border:2px solid var(--ink);border-radius:14px 14px 4px 14px;padding:8px 11px;font-size:.85rem;line-height:1.35;margin-bottom:88px;opacity:0;transform:translateY(5px);transition:.3s;box-shadow:var(--sh2)}.bub.v{opacity:1;transform:none}
 .lab{font-size:.72rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin-top:2px}
 .brw{fill:none;stroke:#1b2a25;stroke-width:3.4;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transition:transform .25s}
 .lid{transform-box:fill-box;transform-origin:top;transform:scaleY(var(--lid,0));transition:transform .2s}.blink .lid{transform:scaleY(1)}
@@ -79,6 +101,8 @@ ul.pl{list-style:none;padding:0;margin:0}
 .sd.k{left:14px;top:28px;width:92px;height:114px;border-radius:12px;transform:translateZ(-16px)}
 .hrt{opacity:0}.pup{transition:transform .08s}.chk{fill:#fb7185;transition:opacity .3s}
 .ex{opacity:0;transition:opacity .3s}
+.acc{opacity:0;pointer-events:none;transition:opacity .3s}
+[data-hat="chef"] .acc-chef,[data-hat="muffler"] .acc-muffler,[data-hat="crown"] .acc-crown{opacity:1}
 .nm{font:800 .95rem "Baloo 2",sans-serif;background:var(--ink);color:var(--bg);border-radius:99px;padding:0 12px;margin-top:2px}
 .mi{display:block;width:100%;height:70px;object-fit:cover;border-radius:10px;margin-bottom:8px}
 .gm{--q:#5b21b6;--ql:#a3e635}
@@ -93,8 +117,12 @@ ul.pl{list-style:none;padding:0;margin:0}
 .rl{margin-top:8px;color:var(--mut);font-style:italic;min-height:1.5em}
 .tm{display:flex;gap:8px;align-items:center}.tm .mt{flex:1}
 .ops{display:grid;gap:8px;margin-top:10px}
-.op{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px}.op:hover:not(:disabled){border-color:var(--q)}.op.su{border-color:var(--y)}.op:disabled{opacity:.55;cursor:default}
-.badge{display:inline-block;background:var(--y);color:#1b2a25;font-weight:800;font-size:.8rem;border-radius:99px;padding:2px 12px;margin-top:6px}
+.op{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;box-shadow:var(--sh);transition:border-color .18s,transform .14s,box-shadow .18s}
+.op:hover:not(:disabled){border-color:var(--q);transform:translateY(-1px);box-shadow:var(--sh2)}
+.op:active:not(:disabled){transform:scale(.99)}
+.op.su{border-color:var(--y)}.op:disabled{opacity:.55;cursor:default}
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--y);color:#1b2a25;font-weight:800;font-size:.78rem;border-radius:99px;padding:2px 11px}
+.badge.st{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .face{display:flex;justify-content:space-around;align-items:flex-end;gap:8px;padding-top:72px;margin-top:6px}
 .tom.in{position:relative;right:auto;bottom:auto;z-index:1}
 .tom.in .bub{position:absolute;right:0;bottom:100%;margin:0 0 4px;max-width:min(230px,70vw)}
@@ -111,7 +139,8 @@ ul.pl{list-style:none;padding:0;margin:0}
 /* ---------- Time Machine ---------- */
 .tmx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:6px 10px}
 .tmx b{font-size:.85rem;margin-right:4px}
-.tmx button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;font-weight:700;font-size:.85rem}
+.tmx button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 13px;font-weight:700;font-size:.84rem;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .14s,background .2s,border-color .2s}
+.tmx button:hover{border-color:var(--g);transform:translateY(-1px)}
 .tmx button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ban,.e99{display:none}
 @keyframes mq{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
@@ -125,10 +154,10 @@ body[class*=era-] #theme{display:none}
 body.era-1999{--bg:#c0c0c0;--card:#fff;--ink:#000;--mut:#333;--line:#808080;--g:#000080;--gt:#fff;--y:#ff9900;--r:#cc0000;--soft:#dcdcdc;font-family:"Comic Sans MS","Comic Sans","Chalkboard SE","Times New Roman",serif;background:#b8c4e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%23b8c4e0'/%3E%3Crect width='8' height='8' fill='%23a3b2d6'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23a3b2d6'/%3E%3C/svg%3E")}
 body.era-1999 :is(h1,h2,h3,.serving strong,.tile b,.nm,.qb){font-family:"Comic Sans MS","Comic Sans","Times New Roman",serif!important}
 body.era-1999 h1{color:#800000;text-shadow:2px 2px 0 #ff0}
-body.era-1999 :is(.card,.meal,.serving,.tabs,.tabs button,.day,.btn,.ghost,.chip,.op,.tile,.bub,.nm,.lab,.mt,.qt,.badge,.tmx,.tmx button,input,select,textarea,.acts button,.seg button,.mi,.track,.face,.td){border-radius:0!important}
-body.era-1999 :is(.btn,.ghost,.chip,.op,.tabs button,.day,.tmx button,.acts button,.seg button){border:2px outset #fff;box-shadow:none}
-body.era-1999 :is(.ghost,.chip:not(.on),.op,.tabs button:not(.on),.day:not(.on),.tmx button:not([aria-pressed=true]),.acts button,.seg button:not(.on)){background:#d4d0c8;color:#000}
-body.era-1999 :is(.card,.meal,.tile){border:2px ridge #fff}body.era-1999 .meal{border-top:6px solid var(--mc)}
+body.era-1999 :is(.card,.meal,.serving,.tabs,.tabs button,.day,.btn,.ghost,.icbtn,.chip,.op,.tile,.bub,.nm,.lab,.mt,.qt,.badge,.tmx,.tmx button,input,select,textarea,.acts button,.seg button,.mi,.track,.face,.td,.wpop,.witem,.sd-btn,.th-opt,.bitem,.rc-grade){border-radius:0!important}
+body.era-1999 :is(.btn,.ghost,.icbtn,.chip,.op,.tabs button,.day,.tmx button,.acts button,.seg button,.witem,.sd-btn,.th-opt){border:2px outset #fff;box-shadow:none}
+body.era-1999 :is(.ghost,.icbtn,.chip:not(.on),.op,.tabs button:not(.on),.day:not(.on),.tmx button:not([aria-pressed=true]),.acts button,.seg button:not(.on),.witem:not(.on),.sd-btn,.th-opt){background:#d4d0c8;color:#000}
+body.era-1999 :is(.card,.meal,.tile,.wpop){border:2px ridge #fff}body.era-1999 .meal{border-top:6px solid var(--mc)}
 body.era-1999 .bub{background:#ffffe1;color:#000;border:2px solid #000}
 body.era-1999 .ban{display:block;overflow:hidden;white-space:nowrap;background:#000;color:#ff0;border-bottom:4px ridge #ff0;font:700 1rem/1.6 "Courier New",monospace}
 body.era-1999 .ban span{display:inline-block;animation:mq 18s linear infinite}
@@ -143,10 +172,10 @@ body.era-1999 .face>*{position:relative}
 
 /* 2010 */
 body.era-2010{--bg:#e6eef7;--card:#fff;--ink:#14263a;--mut:#4a5d70;--line:#a9c0d8;--g:#1d5aa6;--gt:#fff;--y:#f39c12;--r:#c0392b;--soft:#d5e3f2;font-family:"Lucida Grande","Lucida Sans Unicode",Verdana,sans-serif;background:linear-gradient(#cfe3f7,#eef4fb 300px,#e6eef7) fixed}
-body.era-2010 :is(.card,.meal,.tile,.serving,.tmx,.tabs){box-shadow:0 4px 10px rgba(20,38,58,.28);border-radius:12px}
-body.era-2010 :is(.btn,.serving,.day.on,.chip.on,.tabs .on,.seg button.on,.tmx button[aria-pressed=true]){background:linear-gradient(#2f7ccf,#1c5eb0 50%,#144c92 51%,#1b5aa8);color:#fff;border:1px solid #0f3d78;text-shadow:0 -1px 0 rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.35)}
+body.era-2010 :is(.card,.meal,.tile,.serving,.tmx,.tabs,.wpop){box-shadow:0 4px 10px rgba(20,38,58,.28);border-radius:12px}
+body.era-2010 :is(.btn,.serving,.day.on,.chip.on,.tabs .on,.seg button.on,.tmx button[aria-pressed=true],.witem.on){background:linear-gradient(#2f7ccf,#1c5eb0 50%,#144c92 51%,#1b5aa8);color:#fff;border:1px solid #0f3d78;text-shadow:0 -1px 0 rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.35)}
 body.era-2010 .serving{border-radius:12px}
-body.era-2010 :is(.ghost,.chip:not(.on),.op,.tabs button:not(.on),.day:not(.on),.tmx button:not([aria-pressed=true]),.acts button,.seg button:not(.on)){background:linear-gradient(#fff,#e3edf8 50%,#d3e1f1 51%,#e8f0f9);border:1px solid #8fb0d0;color:#14263a;box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.2)}
+body.era-2010 :is(.ghost,.icbtn,.chip:not(.on),.op,.tabs button:not(.on),.day:not(.on),.tmx button:not([aria-pressed=true]),.acts button,.seg button:not(.on),.witem:not(.on),.sd-btn,.th-opt){background:linear-gradient(#fff,#e3edf8 50%,#d3e1f1 51%,#e8f0f9);border:1px solid #8fb0d0;color:#14263a;box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.2)}
 body.era-2010 h1::after{content:"WEB 2.0";display:inline-block;vertical-align:middle;margin-left:10px;font:800 .7rem Verdana,sans-serif;color:#3b1d00;background:linear-gradient(#ffd27a,#ff9f1c);border:1px solid #b36200;border-radius:99px;padding:3px 10px;transform:rotate(-6deg);box-shadow:0 2px 4px rgba(0,0,0,.3)}
 body.era-2010 #daytitle::after{content:"BETA";margin-left:8px;font:800 .65rem Verdana,sans-serif;color:#fff;background:#d9480f;border-radius:4px;padding:2px 6px;vertical-align:middle}
 body.era-2010 .tmx b::after{content:" ★ Web 2.0"}
@@ -159,9 +188,9 @@ body.era-2010 .face{border-radius:12px;border:1px solid #8fb0d0;background:linea
 body.era-2077{--bg:#05060f;--card:#0b1124;--ink:#e6faff;--mut:#9ec0d0;--line:#0e7490;--g:#00e5ff;--gt:#00131a;--y:#ff2bd6;--r:#ff5c7a;--soft:#121a33;background:radial-gradient(circle at 20% 0,#2a0a4a 0,transparent 45%),repeating-linear-gradient(90deg,rgba(0,229,255,.07) 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,rgba(0,229,255,.07) 0 1px,transparent 1px 40px),#05060f fixed}
 body.era-2077 :is(h1,h2,h3,.serving strong,.tile b,.nm,.qb,button,.lab){font-family:"Orbitron",system-ui,sans-serif!important}
 body.era-2077 h1{text-shadow:0 0 10px #00e5ff,0 0 26px #ff2bd6}
-body.era-2077 :is(.card,.meal,.tile,.tmx,.tabs,.day,.chip,.ghost,.op,.acts button,.seg button,.bub,.qt,input,select,textarea,.face){border-color:#00e5ff;box-shadow:0 0 8px rgba(0,229,255,.5),inset 0 0 6px rgba(0,229,255,.18)}
+body.era-2077 :is(.card,.meal,.tile,.tmx,.tabs,.day,.chip,.ghost,.icbtn,.op,.acts button,.seg button,.bub,.qt,input,select,textarea,.face,.wpop,.witem,.sd-btn,.th-opt){border-color:#00e5ff;box-shadow:0 0 8px rgba(0,229,255,.5),inset 0 0 6px rgba(0,229,255,.18)}
 body.era-2077 .meal{border-top-color:var(--mc)}
-body.era-2077 :is(.btn,.serving,.day.on,.chip.on,.tabs .on,.seg button.on,.tmx button[aria-pressed=true]){background:#00e5ff;color:#00131a;border-color:#fff;box-shadow:0 0 14px #00e5ff}
+body.era-2077 :is(.btn,.serving,.day.on,.chip.on,.tabs .on,.seg button.on,.tmx button[aria-pressed=true],.witem.on){background:#00e5ff;color:#00131a;border-color:#fff;box-shadow:0 0 14px #00e5ff}
 body.era-2077 .stars button{color:#3a4a6a}
 body.era-2077 :is(.stars button.f,.stars:not(.done):hover button){color:#ff2bd6}
 body.era-2077 .stars:not(.done) button:hover~button{color:#3a4a6a}
@@ -205,7 +234,7 @@ html.hx{overflow:hidden}
 
 /* ---------- Drop 7: The Bouncer ---------- */
 #gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:var(--bg);overflow:auto}
-.gbox{max-width:480px;width:100%;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.gbox{max-width:480px;width:100%;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh2)}
 .gtag{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .gts{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:230px;padding-top:80px;margin:6px 0}
 .gts::before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:160px;height:200px;border:6px solid var(--ink);border-bottom:0;border-radius:80px 80px 0 0;background:var(--soft);transition:background .3s}
@@ -215,9 +244,10 @@ html.hx{overflow:hidden}
 .gq{font-weight:700;font-size:1.1rem;margin:8px 0 12px}
 #gf{display:flex;gap:8px}
 #ga{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);color:var(--ink)}
+.g-aux{display:flex;justify-content:center;margin-top:8px}
 .gm{min-height:1.5em;margin:10px 0 0;font-weight:700}
 .gl{margin:6px 0 0;font:800 1.3rem "Baloo 2",sans-serif;color:var(--r);min-height:1.4em}
-#gb:disabled,#ga:disabled{opacity:.55;cursor:not-allowed}
+#gb:disabled,#ga:disabled,#ghint:disabled{opacity:.55;cursor:not-allowed}
 
 /* ---------- Drop 8: Roast My Form ---------- */
 .fg{display:grid;gap:12px;margin-top:12px}@media(min-width:680px){.fg{grid-template-columns:1fr 1fr}.fg .wide{grid-column:1/-1}}
@@ -231,14 +261,62 @@ body .card input[aria-invalid=true]{border:2px solid var(--r)}
 [data-m=smug] .bx{rotate:-7deg}
 @media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(3,1fr)}}
 
-
+/* ---------- Drop 9: Extras (Wardrobe, Badges, Mystery Thali, Snack Wheel, Showdown, Report Card) ---------- */
+.wpop{position:absolute;right:0;top:48px;z-index:70;width:min(310px,92vw);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh2)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.witem{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;font-size:.8rem;font-weight:700;transition:transform .14s,border-color .2s,background .2s}
+.witem:hover:not(:disabled){border-color:var(--g);transform:translateY(-1px)}
+.witem.on{background:var(--g);color:var(--gt);border-color:var(--g)}
+.witem:disabled{opacity:.52;cursor:not-allowed}
+.witem .wi{font-size:1.45rem;line-height:1}
+.witem small{font-weight:500;font-size:.7rem;opacity:.82}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.bitem{padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--soft);display:flex;flex-direction:column;gap:2px;opacity:.52;filter:grayscale(.85);transition:opacity .2s,filter .2s}
+.bitem.on{opacity:1;filter:none;background:var(--card);border-color:var(--g);box-shadow:var(--sh)}
+.bitem b{font-size:.86rem}.bitem span{font-size:1.35rem;line-height:1.1}.bitem small{font-size:.74rem;color:var(--mut)}
+.th-clue{font-size:2.1rem;letter-spacing:6px;text-align:center;padding:14px 10px;background:var(--soft);border-radius:14px;margin:8px 0 10px;user-select:none}
+.th-ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.th-opt{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 10px;font-weight:700;font-size:.86rem;box-shadow:var(--sh);transition:transform .14s,border-color .2s,background .2s}
+.th-opt:hover:not(:disabled){border-color:var(--g);transform:translateY(-1px)}
+.th-opt.ok{background:var(--g);color:var(--gt);border-color:var(--g)}
+.th-opt.bad{background:var(--r);color:#fff;border-color:var(--r)}
+.th-opt:disabled{cursor:default}
+.wh-wrap{position:relative;width:210px;height:210px;margin:10px auto 12px}
+.wh-ptr{position:absolute;left:50%;top:-10px;transform:translateX(-50%);z-index:2;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:18px solid var(--ink);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.wh-svg{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform 3.4s cubic-bezier(.14,.85,.22,1)}
+.wh-pill{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--ink);margin-left:6px;vertical-align:middle}
+.wh-pill.closed{background:var(--y);color:#1b2a25}
+.sd-arena{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:10px 0}
+@media(max-width:520px){.sd-arena{grid-template-columns:1fr;text-align:center}}
+.sd-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:14px 10px;border:2px solid var(--line);border-radius:16px;background:var(--bg);font-weight:800;font-size:1rem;box-shadow:var(--sh);transition:transform .16s,border-color .2s,background .2s,box-shadow .2s}
+.sd-btn:hover{border-color:var(--g);transform:translateY(-2px);box-shadow:var(--sh2)}
+.sd-btn:active{transform:scale(.96)}
+.sd-btn .sde{font-size:2rem;line-height:1}
+.sd-vs{font:800 1.1rem "Baloo 2",sans-serif;color:var(--mut);text-align:center;background:var(--soft);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin:0 auto}
+.sd-champ{text-align:center;padding:16px;background:var(--soft);border-radius:14px;border:2px dashed var(--y)}
+.sd-champ .sde{font-size:2.6rem;display:block}
+.rc-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0}
+.rc-grade{width:70px;height:70px;border-radius:16px;display:grid;place-items:center;font:800 2.3rem/1 "Baloo 2",sans-serif;background:var(--g);color:var(--gt);flex:0 0 auto;box-shadow:var(--sh)}
+.rc-grade.mid{background:var(--y);color:#1b2a25}.rc-grade.low{background:var(--r);color:#fff}.rc-grade.na{background:var(--soft);color:var(--mut);font-size:1.5rem}
+.rc-stage{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);border-left:4px solid var(--g);font-weight:600;font-size:.9rem;line-height:1.4}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="px" x="0" y="0" width="100%" height="100%"><feFlood x="1" y="1" width="2" height="2"/><feComposite width="4" height="4"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2"/></filter></svg>
 <div class="ban" aria-hidden="true"><span>★ Welcome to my HOMEPAGE! ★ Best viewed in Netscape Navigator at 800x600 ★ Now serving: DAL ★ Please sign my guestbook ★ Under construction ★</span></div>
 <div class="wrap">
-<header class="top"><div><h1>Hostel Mess Board</h1><div class="mut" id="dateline"></div><span class="badge" id="eotm" hidden>Employee of the Month, QuickBite</span></div><button class="ghost" id="theme"></button></header>
+<header class="top">
+<div><h1>Hostel Mess Board</h1><div class="mut" id="dateline"></div><div class="top-meta"><span class="badge st" id="hstreak">🔥 0-day streak</span><span class="badge" id="eotm" hidden>Employee of the Month, QuickBite</span></div></div>
+<div class="hd-acts">
+<button class="icbtn" id="wbtn" type="button" aria-label="Tom’s wardrobe" aria-expanded="false" title="Tom’s wardrobe"></button>
+<button class="icbtn" id="mute" type="button" aria-label="Sound effects on" aria-pressed="false" title="Toggle sound effects"></button>
+<button class="icbtn" id="theme" type="button" aria-label="Switch theme" title="Switch light or dark theme"></button>
+</div>
+<div class="wpop" id="wpop" hidden role="dialog" aria-label="Tom’s wardrobe">
+<div style="display:flex;justify-content:space-between;align-items:center"><b>Tom’s Wardrobe</b><span class="mut" id="wstat"></span></div>
+<div class="wgrid" id="wgrid"></div>
+</div>
+</header>
 <div class="tmx" role="group" aria-label="Time machine"><b>Time machine</b><button data-act="era" data-v="1999" aria-pressed="false">1999</button><button data-act="era" data-v="2010" aria-pressed="false">2010</button><button data-act="era" data-v="2077" aria-pressed="false">2077</button><button data-act="era" data-v="now" aria-pressed="true">Now</button></div>
 <div class="serving" id="serving" role="status"></div>
 <nav class="tabs" aria-label="Sections"><button data-act="tab" data-v="menu" class="on">Menu</button><button data-act="tab" data-v="campus">Campus</button><button data-act="tab" data-v="stats">Stats</button><button data-act="tab" data-v="feedback">Feedback</button><button data-act="tab" data-v="game">Interview</button><button data-act="tab" data-v="roast">Guest Pass</button></nav>
@@ -250,6 +328,23 @@ body .card input[aria-invalid=true]{border:2px solid var(--r)}
 <div class="meals" id="meals"></div>
 <div class="card" style="margin-top:12px"><label for="note"><b>Note about the food</b></label><input id="note" placeholder="Too salty? Great paneer? Tell us.">
 <div class="row"><button class="btn" id="submit">Submit report</button><span class="ok" id="status" role="status"></span></div></div>
+<div class="two">
+<div class="card" id="thali-card">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2>Mystery Thali</h2><span class="mut" id="thali-prog"></span></div>
+<p class="mut" id="thali-day" style="margin:0 0 6px"></p>
+<div class="th-clue" id="thali-clue" aria-label="Emoji clue for tomorrow’s dish"></div>
+<div class="th-ops" id="thali-ops"></div>
+<p class="mut" id="thali-msg" style="margin:8px 0 0;min-height:1.4em;font-weight:700"></p>
+<div class="row" style="margin-top:8px"><button class="ghost" id="thali-next" data-act="thnext" hidden>Next clue</button></div>
+</div>
+<div class="card" id="wheel-card">
+<h2>Midnight Snack Wheel<span class="wh-pill" id="wheel-badge"></span></h2>
+<p class="mut" style="margin:0 0 4px">Mess closed and cravings loud? Spin for a hostel backup plan.</p>
+<div class="wh-wrap"><div class="wh-ptr" aria-hidden="true"></div><svg class="wh-svg" id="wheel-svg" viewBox="0 0 220 220" role="img" aria-label="Midnight snack wheel"></svg></div>
+<div class="row" style="justify-content:center;margin-top:4px"><button class="btn" id="wheel-spin" data-act="wspin">Spin the wheel</button></div>
+<p class="mut" id="wheel-res" role="status" aria-live="polite" style="text-align:center;margin:8px 0 0;min-height:1.5em;font-weight:700"></p>
+</div>
+</div>
 </section>
 <section id="tab-campus" hidden>
 <div class="card"><h2>Notice board</h2><div id="notices"></div></div>
@@ -275,7 +370,15 @@ body .card input[aria-invalid=true]{border:2px solid var(--r)}
 <div class="tm"><span id="tn"></span><div class="mt"><b id="tb"></b></div></div>
 <div class="ops" id="ops"></div></div>
 <div id="g-end" hidden><div class="gh"><div id="rv1"></div><div><h2 id="et"></h2><p id="es"></p><button class="btn" data-act="gstart">Rematch</button></div></div></div>
-</div></section>
+</div>
+<div class="card" id="sd-card">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2>Dish Showdown</h2><span class="mut" id="sd-round"></span></div>
+<p class="mut" style="margin:0 0 6px">Two hostel legends enter, one champion leaves. Tap your winner each round.</p>
+<div id="sd-arena"></div>
+<p class="mut" id="sd-msg" style="margin:8px 0 0;min-height:1.4em;font-weight:700"></p>
+<div class="row" style="margin-top:8px"><button class="ghost" data-act="sdreset">New bracket</button><span class="mut" id="sd-hist"></span></div>
+</div>
+</section>
 <section id="tab-roast" hidden>
 <div class="card"><h2>Guest Meal Pass</h2><p class="mut">Bringing someone to the mess? Fill this in. Tiffin Tom roasts every mistake and tells you how to fix it.</p>
 <form id="rf" novalidate autocomplete="off"><div class="fg">
@@ -292,7 +395,7 @@ body .card input[aria-invalid=true]{border:2px solid var(--r)}
 <div class="e99">You are visitor <span class="odo">#000042</span><br><small>Sign my guestbook! Email me! Best viewed at 800x600.</small></div>
 </div>
 
-<div class="tom" id="tom" data-m="happy">
+<div class="tom" id="tom" data-m="happy" data-hat="none">
 <div class="bub" id="bub" role="status" aria-live="polite"></div>
 <div class="fig" id="fig"><div class="an" id="an" role="img" aria-label="Tiffin Tom, a steel tiffin box mascot in 3D"><div class="bx" id="bx"><i class="sd l"></i><i class="sd r"></i><i class="sd t"></i><i class="sd k"></i><svg class="ly" style="--z:0px" viewBox="0 0 120 150">
 <defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#8d9aa0"/><stop offset=".35" stop-color="#f1f4f5"/><stop offset=".7" stop-color="#cfd8dc"/><stop offset="1" stop-color="#7b898f"/></linearGradient><clipPath id="ec"><circle r="9"/></clipPath></defs>
@@ -306,6 +409,23 @@ body .card input[aria-invalid=true]{border:2px solid var(--r)}
 </svg><svg class="ly" style="--z:22px" viewBox="0 0 120 150"><g transform="translate(42 67)"><circle r="9" fill="#fff" stroke="#2b3a41" stroke-width="1.5"/><g clip-path="url(#ec)"><g class="pup"><circle r="4.8" fill="#1b2a25"/><circle cx="1.6" cy="-1.8" r="1.5" fill="#fff"/></g><path class="hrt" d="M0 5C-8 0-6-7 0-3C6-7 8 0 0 5Z" fill="#e0405a"/><rect class="lid" x="-10" y="-10" width="20" height="20" fill="#cfd8dc"/></g></g>
 <g transform="translate(78 67)"><circle r="9" fill="#fff" stroke="#2b3a41" stroke-width="1.5"/><g clip-path="url(#ec)"><g class="pup"><circle r="4.8" fill="#1b2a25"/><circle cx="1.6" cy="-1.8" r="1.5" fill="#fff"/></g><path class="hrt" d="M0 5C-8 0-6-7 0-3C6-7 8 0 0 5Z" fill="#e0405a"/><rect class="lid" x="-10" y="-10" width="20" height="20" fill="#cfd8dc"/></g></g>
 </svg><svg class="ly" style="--z:24px" viewBox="0 0 120 150"><path id="mouth" d="M47 80Q60 94 73 80" fill="none" stroke="#1b2a25" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><svg class="ly" style="--z:27px" viewBox="0 0 120 150">
+<g class="acc acc-muffler">
+<rect x="13" y="99" width="94" height="14" rx="6" fill="#c0392b" stroke="#641e16" stroke-width="2.5"/>
+<path d="M26 100v12M44 100v12M62 100v12M80 100v12M96 100v12" stroke="#f4b22e" stroke-width="3"/>
+<rect x="74" y="109" width="18" height="28" rx="5" fill="#c0392b" stroke="#641e16" stroke-width="2.4"/>
+<path d="M75 119h16M75 128h16" stroke="#f4b22e" stroke-width="3"/>
+<path d="M77 137v6M83 137v6M89 137v6" stroke="#641e16" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<g class="acc acc-chef">
+<path d="M32 22C24 14 28 2 41 4C46-5 74-5 79 4C92 2 96 14 88 22Z" fill="#ffffff" stroke="#44525a" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="31" y="19" width="58" height="12" rx="4" fill="#f1f4f5" stroke="#44525a" stroke-width="2.6"/>
+<path d="M46 8v10M60 5v13M74 8v10" stroke="#cfd8dc" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<g class="acc acc-crown">
+<path d="M33 28L28 6L47 16L60 0L73 16L92 6L87 28Z" fill="#f4b22e" stroke="#8a5a00" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="60" cy="18" r="3.4" fill="#d4402a"/><circle cx="44" cy="21" r="2.6" fill="#1f6b4f"/><circle cx="76" cy="21" r="2.6" fill="#1f6b4f"/>
+</g>
 </svg><svg class="ly" style="--z:38px" viewBox="0 0 120 150"><path class="ex drool" d="M70 94q-3 7 0 10q3-3 0-10z" fill="#7cc4ec"/><path class="ex sweat" d="M101 48q-5 8 0 11q5-3 0-11z" fill="#5bb6e8"/>
 <path class="ex heart" d="M100 24C92 18 95 10 100 15C105 10 108 18 100 24Z" fill="#e0405a"/><text class="ex zz" x="96" y="24" font-size="16" font-weight="800" fill="#5b6a70">z z</text>
 <g class="ex steam" fill="none" stroke="#d4402a" stroke-width="3" stroke-linecap="round"><path d="M92 22q-4-5 0-9M100 22q-4-5 0-9"/></g>
@@ -333,10 +453,34 @@ const MEALS=Object.keys(T),DAYS=Object.keys(MENU),WL=["none","some","lots"],KEY=
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>{const h=Math.floor(n/60),m=n%60;return(h%12||12)+(m?":"+String(m).padStart(2,"0"):"")+(h<12?" AM":" PM")};
 const dur=n=>n>=60?Math.floor(n/60)+"h "+n%60+"m":n+" min";
-const today=DAYS[(new Date().getDay()+6)%7];let day=today,tab="menu";
-function load(){const d={r:{},w:{},k:{},n:{},c:[]};try{const o=JSON.parse(localStorage.getItem("hostel_mess_board_data_v1")||"{}");if(o.ratings)d.r=o.ratings;if(o.waste)d.w=o.waste}catch(e){}
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)Object.assign(d,s)}catch(e){}return d}
+const isoDay=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const today=DAYS[(new Date().getDay()+6)%7],tomorrow=DAYS[(DAYS.indexOf(today)+1)%7];let day=today,tab="menu";
+function load(){const d={r:{},w:{},k:{},n:{},c:[],st:{cur:0,best:0,last:""},meta:{hat:"none",sdWins:0,sdLast:"",thWins:0,spins:0,seen:[]}};try{const o=JSON.parse(localStorage.getItem("hostel_mess_board_data_v1")||"{}");if(o.ratings)d.r=o.ratings;if(o.waste)d.w=o.waste}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){Object.assign(d,s);d.st=Object.assign({cur:0,best:0,last:""},s.st||{});d.meta=Object.assign({hat:"none",sdWins:0,sdLast:"",thWins:0,spins:0,seen:[]},s.meta||{})}}catch(e){}return d}
 let S=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Icons & Sound Engine ---------- */
+const IC={
+sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+ward:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/></svg>',
+bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+mega:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19 6a9 9 0 0 1 0 12"/></svg>'
+};
+const MK="hostel_mess_mute_v1";let muted=false;try{muted=localStorage.getItem(MK)==="1"}catch(e){}
+let actx=null;
+function sfx(type){if(muted)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!actx)actx=new AC();if(actx.state==="suspended")actx.resume();const t=actx.currentTime;
+if(type==="clank"){[860,1520,2240].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i===0?"triangle":"sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.94,t+.16);g.gain.setValueAtTime(.11/(i+1),t);g.gain.exponentialRampToValueAtTime(.0008,t+.18-i*.03);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.2)})}
+else if(type==="buzz"){[155,146].forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sawtooth";o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*.82,t+.28);g.gain.setValueAtTime(.075,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.31)})}
+else if(type==="win"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),st=t+i*.085;o.type="triangle";o.frequency.setValueAtTime(f,st);g.gain.setValueAtTime(.001,st);g.gain.linearRampToValueAtTime(.11,st+.015);g.gain.exponentialRampToValueAtTime(.001,st+.26);o.connect(g);g.connect(actx.destination);o.start(st);o.stop(st+.28)})}
+else if(type==="hint"){[587.3,740].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),st=t+i*.09;o.type="sine";o.frequency.setValueAtTime(f,st);g.gain.setValueAtTime(.08,st);g.gain.exponentialRampToValueAtTime(.001,st+.2);o.connect(g);g.connect(actx.destination);o.start(st);o.stop(st+.22)})}
+else if(type==="tick"){const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.setValueAtTime(980,t);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.035);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.04)}
+}catch(e){}}
+function paintMute(){$("mute").innerHTML=muted?IC.mute:IC.vol;$("mute").setAttribute("aria-pressed",String(muted));$("mute").setAttribute("aria-label",muted?"Sound effects muted":"Sound effects on");$("mute").title=muted?"Unmute sound effects":"Mute sound effects"}
+$("mute").onclick=()=>{muted=!muted;try{localStorage.setItem(MK,muted?"1":"0")}catch(e){}paintMute();if(!muted)sfx("clank")};
+paintMute();
 
 /* ---------- Tiffin Tom ---------- */
 const MO={happy:{l:"Happy",b:[-8,-1,8,-1],lid:0,m:"M47 80Q60 94 73 80",f:"none",ck:.45,a:"bounce"},
@@ -357,7 +501,7 @@ const SP={hi:["Five-star energy! The cook is blushing.","That dish just made som
 bored:["Hello? Did the mess food put you to sleep?","Oh sure, leave me here like leftover upma.","Fifteen seconds of silence. Thrilling company."],missed:["You came back! I kept your seat warm.","Missed you! Ready to rate some food?"],chase:["Too slow! Faster than the warden, huh?","Missed again. Try using a spoon.","Almost! Do you chase extra curd like this too?"]};
 const svg=$("an"),bx=$("bx"),tom=$("tom"),bub=$("bub");let cur="happy",last="",lastT=0,ft,mt,it,wasHidden=false,dodge=0,TR=false,BG=false,RB=false;const PLS=new Set();
 const pick=a=>{const c=a.filter(x=>x!==last);const p=c.length?c:a;return p[Math.floor(Math.random()*p.length)]};
-let qt;function say(line,force){if(!line||line===last)return;if(TR&&!PLS.has(line))return;const n=Date.now(),w=2000-(n-lastT);if(w>0){if(force){clearTimeout(qt);qt=setTimeout(()=>say(line,1),w)}return}lastT=n;last=line;bub.textContent=line;bub.classList.add("v");clearTimeout(ft);ft=setTimeout(()=>bub.classList.remove("v"),3000)}
+let qt;function say(line,force){if(!line||line===last)return;if(TR&&!PLS.has(line))return;const n=Date.now(),w=2000-(n-lastT);if(w>0){if(force){clearTimeout(qt);qt=setTimeout(()=>say(line,1),w)}return}lastT=n;last=line;bub.textContent=line;bub.classList.add("v");clearTimeout(ft);ft=setTimeout(()=>bub.classList.remove("v"),3200)}
 Object.assign(L,{loving:{click:["Aww, you’re spoiling me!","Best day ever on the mess board!"],type:["Your words are my favourite dish.","Keep going, I’m all heart-eyes!"],hover:["Hearts everywhere. Hello, friend!","You make my steel go warm."]},
 yuck:{click:["Ugh. That click smells like old dal.","Bleh. I can still taste it."],type:["Write it all down. The kitchen must hear this.","Careful, my face is still scrunched."],hover:["Don’t look at me, I’m grossed out.","I’m not smiling after that."]},
 hungry:{click:["My stomach rumbles louder than your clicks!","Click faster, the food is getting cold!"],type:["Type quickly, then go eat!","Don’t write a novel, just go eat!"],hover:["Is that a samosa in your pocket?","Stop admiring me and go eat!"]},
@@ -396,11 +540,70 @@ document.addEventListener("mouseover",e=>{if(e.target.classList&&e.target.classL
 let atB=false;addEventListener("scroll",()=>{const b=innerHeight+scrollY>=document.documentElement.scrollHeight-8;if(b&&!atB)ev("bottom");atB=b},{passive:true});
 ["note","ctxt"].forEach(i=>$(i).addEventListener("input",()=>ev("type")));
 
+/* ---------- Streaks, Badges & Tom's Wardrobe ---------- */
+function metrics(){
+let nr=0,dal=0,wnone=0,wsome=0,wlots=0,sk=0,rsum=0;
+for(const d in S.r)for(const m in S.r[d])for(const x in S.r[d][m]){nr++;rsum+=S.r[d][m][x];if(/dal/i.test(x))dal++}
+for(const d in S.w)for(const m in S.w[d]){const v=S.w[d][m];if(v==="none")wnone++;else if(v==="some")wsome++;else if(v==="lots")wlots++}
+for(const d in S.k)for(const m in S.k[d])if(S.k[d][m])sk++;
+return{nr,dal,wnone,wsome,wlots,nw:wnone+wsome+wlots,sk,ravg:nr?rsum/nr:0,st:S.st.cur||0,best:S.st.best||0};
+}
+const BADGES=[
+{id:"first",ico:"🍽️",name:"First Bite",desc:"Rate your first dish",ok:m=>m.nr>=1},
+{id:"dal",ico:"🥣",name:"Dal Critic",desc:"Rate Dal or 3+ dishes",ok:m=>m.dal>=1||m.nr>=3},
+{id:"zero",ico:"🌿",name:"Zero-Waste Hero",desc:"Report clean plates twice",ok:m=>m.wnone>=2||(m.wnone>=1&&m.sk>=1)},
+{id:"streak",ico:"🔥",name:"Mess Regular",desc:"2-day streak or 5 ratings",ok:m=>m.best>=2||m.nr>=5},
+{id:"champ",ico:"🏆",name:"Showdown Champ",desc:"Crown a Dish Showdown winner",ok:()=>S.meta.sdWins>=1},
+{id:"thali",ico:"🔮",name:"Thali Psychic",desc:"Crack a Mystery Thali clue",ok:()=>S.meta.thWins>=1},
+{id:"owl",ico:"🌙",name:"Night Owl",desc:"Spin the Midnight Snack Wheel",ok:()=>S.meta.spins>=1}
+];
+const HATS=[
+{id:"none",ico:"🥫",name:"Classic Steel",req:"Default look",ok:()=>true,say:"Back to classic polished steel!"},
+{id:"chef",ico:"👨‍🍳",name:"Chef Hat",req:"1-day streak (rate 1 dish)",ok:m=>m.best>=1||m.nr>=1,say:"Oui, Chef Tom reporting for mess duty!"},
+{id:"muffler",ico:"🧣",name:"Winter Muffler",req:"2-day streak or 4 ratings",ok:m=>m.best>=2||m.nr>=4||m.wnone>=2,say:"So cozy! Ready for chilly breakfast mornings."},
+{id:"crown",ico:"👑",name:"Royal Crown",req:"3-day streak or 8 ratings",ok:m=>m.best>=3||m.nr>=8||S.meta.sdWins>=1,say:"All hail His Majesty, King of the Mess!"}
+];
+function touchStreak(){
+const d0=isoDay(0),prev=isoDay(-1);
+if(S.st.last!==d0){
+S.st.cur=(S.st.last===prev)?(S.st.cur||0)+1:1;
+S.st.last=d0;S.st.best=Math.max(S.st.best||0,S.st.cur);
+}}
+function checkAwards(quiet){
+const m=metrics();
+const unlocked=BADGES.filter(b=>b.ok(m));
+const newly=unlocked.filter(b=>!S.meta.seen.includes(b.id));
+if(newly.length){
+newly.forEach(b=>S.meta.seen.push(b.id));
+save();
+if(!quiet){sfx("win");mood("loving",3600);say("Badge unlocked: "+newly[0].name+" "+newly[0].ico+"!",1)}
+}
+const hs=$("hstreak");
+if(hs)hs.textContent="🔥 "+(S.st.cur||0)+"-day streak"+(unlocked.length?" · "+unlocked.length+" badge"+(unlocked.length===1?"":"s"):"");
+renderWardrobe();
+}
+function renderWardrobe(){
+const m=metrics();
+const unl=HATS.filter(h=>h.id!=="none"&&h.ok(m)).length;
+$("wbtn").innerHTML=IC.ward+(unl?'<i class="dot" aria-hidden="true"></i>':"");
+$("wstat").textContent=unl+"/3 unlocked";
+if(!HATS.find(h=>h.id===S.meta.hat&&h.ok(m)))S.meta.hat="none";
+tom.dataset.hat=S.meta.hat;
+const html=HATS.map(h=>{const o=h.ok(m),on=S.meta.hat===h.id;return'<button class="witem'+(on?" on":"")+'" data-act="hat" data-v="'+h.id+'"'+(o?"":" disabled")+'><span class="wi">'+h.ico+'</span><span>'+h.name+'</span><small>'+(on?"Wearing":o?"Tap to wear":"🔒 "+h.req)+"</small></button>"}).join("");
+$("wgrid").innerHTML=html;
+const ws=$("wgrid-stats");if(ws)ws.innerHTML=html;
+}
+$("wbtn").onclick=e=>{e.stopPropagation();const p=$("wpop"),open=p.hidden;p.hidden=!open;$("wbtn").setAttribute("aria-expanded",String(open));if(open)renderWardrobe()};
+document.addEventListener("click",e=>{if(!$("wpop").hidden&&!e.target.closest("#wpop")&&!e.target.closest("#wbtn")){$("wpop").hidden=true;$("wbtn").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("wpop").hidden){$("wpop").hidden=true;$("wbtn").setAttribute("aria-expanded","false")}});
+
 /* ---------- Menu ---------- */
 function serving(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),c=MEALS.find(k=>m>=T[k][0]&&m<T[k][1]);
 if(c)$("serving").innerHTML="<div><small>Now serving</small><strong>"+c+"</strong></div><div class=r>Ends in "+dur(T[c][1]-m)+"<br>"+MENU[today][c].slice(0,3).map(esc).join(", ")+"</div>";
 else{let n=MEALS.find(k=>T[k][0]>m),w,dn=today;if(n)w=T[n][0]-m;else{n="breakfast";w=T.breakfast[0]-m+1440;dn=DAYS[(DAYS.indexOf(today)+1)%7]}
-$("serving").innerHTML="<div><small>Next up</small><strong>"+n+"</strong></div><div class=r>Starts in "+dur(w)+" at "+fmt(T[n][0])+"<br>"+MENU[dn][n].slice(0,3).map(esc).join(", ")+"</div>"}return c}
+$("serving").innerHTML='<div><small>Next up · Mess closed</small><strong>'+n+'</strong></div><div class=r>Starts in '+dur(w)+" at "+fmt(T[n][0])+"<br>"+MENU[dn][n].slice(0,3).map(esc).join(", ")+'<br><button class="srv-cta" data-act="jwheel">🌙 Spin snack wheel</button></div>'}
+const wb=$("wheel-badge");if(wb){wb.textContent=c?"Open · Preview":"Mess Closed!";wb.classList.toggle("closed",!c)}
+return c}
 const rt=(d,m,x)=>((S.r[d]||{})[m]||{})[x];
 function stars(m,i,x){const v=rt(day,m,x);return'<div class="stars'+(v?" done":"")+'" role="group" aria-label="Rate '+esc(x)+'">'+[1,2,3,4,5].map(n=>'<button data-act="rate" data-m="'+m+'" data-i="'+i+'" data-v="'+n+'" class="'+(v>=n?"f":"")+'"'+(v?" disabled":"")+' aria-label="'+n+' stars">★</button>').join("")+(v?'<span class="mut">'+v+"/5</span>":"")+"</div>"}
 const GL={breakfast:"<path d='M18 20h24v10a12 12 0 0 1-24 0zM42 23h4a4 4 0 0 1 0 8h-4M26 8q-3 4 0 7M34 8q-3 4 0 7' fill='none' stroke='~' stroke-width='3' stroke-linecap='round'/>",lunch:"<circle cx='32' cy='24' r='16' fill='none' stroke='~' stroke-width='3'/><circle cx='26' cy='21' r='4' fill='~'/><circle cx='38' cy='21' r='4' fill='~'/><circle cx='32' cy='31' r='4' fill='~'/>",snacks:"<path d='M32 8L52 38H12z' fill='~' fill-opacity='.35' stroke='~' stroke-width='3' stroke-linejoin='round'/>",dinner:"<path d='M12 26h40a20 20 0 0 1-40 0z' fill='~' fill-opacity='.35' stroke='~' stroke-width='3' stroke-linejoin='round'/><path d='M24 10q-3 4 0 7M32 8q-3 4 0 7M40 10q-3 4 0 7' fill='none' stroke='~' stroke-width='3' stroke-linecap='round'/>"};
@@ -412,31 +615,188 @@ function renderMenu(){$("daytitle").textContent=day===today?"Today’s menu":day
 $("days").innerHTML=DAYS.map(d=>'<button class="day'+(d===day?" on":"")+'" data-act="day" data-v="'+d+'" aria-pressed="'+(d===day)+'">'+d.slice(0,3)+(d===today?'<i class="td" title="Today"></i>':"")+"</button>").join("");
 $("meals").innerHTML=MEALS.map(card).join("");$("note").value=S.n[day]||""}
 
+/* ---------- Mystery Thali (Tomorrow's Emoji Clues) ---------- */
+const EMOJI={"Poha":"🍚🍋🥜🌿","Boiled Eggs":"🥚💧🧂💪","Masala Chai":"☕🫖🌿🔥","Dal Tadka":"🥣💛🧄🔥","Steamed Rice":"🍚☁️🤍","Roti":"🫓🔥🌾","Aloo Gobhi":"🥔🥦🌶️💛","Samosa":"🥟🔺🌶️😋","Paneer Butter Masala":"🧀🍅🧈👑","Jeera Rice":"🍚✨🌿","Idli & Sambar":"⚪🥣🥥🌿","Coconut Chutney":"🥥🌶️🍃","Filter Coffee":"☕🤎✨","Rajma Masala":"🫘🍅🌶️❤️","Cucumber Raita":"🥒🥛❄️🌿","Bread Pakora":"🍞🍟🌶️☔","Bhindi Fry":"🫑💚🍳🌶️","Aloo Paratha":"🫓🥔🧈😋","Curd":"🥛🥣❄️","Chole":"🫘🧅🌶️🔥","Salad":"🥗🥒🥕🍅","Veg Cutlet":"🥔🥕🟤😋","Egg Curry":"🥚🍅🌶️🍛","Upma":"🥣🌰🥕🌿","Banana":"🍌💛⚡","Sambar":"🥣🥕🌶️🌿","Cabbage Poriyal":"🥬🥥🌿🍳","Papad":"🌕🥨🔥","Bhel Puri":"🍿🧅🍅🍋","Mix Veg":"🥕🥦🥔🫑","Masala Dosa":"🥞🥔🥥🌶️","Kadhi Pakora":"🥣💛🧅🌿","Aloo Jeera":"🥔✨🌿🍳","Pav Bhaji":"🍞🧈🍅🧅","Veg Biryani":"🍚🌿🥕👑","Puri Bhaji":"🎈🫓🥔💛","Khichdi":"🍚🥣💛😌","Maggi":"🍜⏱️🌙💛"};
+const ALL_DISHES=[...new Set(Object.values(MENU).flatMap(d=>Object.values(d).flat()))];
+const TH_POOL=[...new Set(Object.values(MENU[tomorrow]).flat())];
+let thQ=[],thI=0,thScore=0,thDone=false;
+function thInit(){thQ=shuf(TH_POOL).slice(0,3);thI=0;thScore=0;thRender()}
+function thRender(){
+thDone=false;
+const ans=thQ[thI];
+$("thali-day").textContent="Guess "+tomorrow+"’s dishes from the emoji clues.";
+$("thali-prog").textContent="Clue "+(thI+1)+"/"+thQ.length+" · "+thScore+" right";
+$("thali-clue").textContent=EMOJI[ans]||"🍽️✨";
+const dist=shuf(ALL_DISHES.filter(x=>x!==ans)).slice(0,3);
+const opts=shuf([ans,...dist]);
+$("thali-ops").innerHTML=opts.map(x=>'<button class="th-opt" data-act="thpick" data-v="'+esc(x)+'">'+esc(x)+"</button>").join("");
+$("thali-msg").textContent="";$("thali-next").hidden=true;
+}
+function thPick(btn,v){
+if(thDone)return;thDone=true;
+const ans=thQ[thI],ok=v===ans;
+document.querySelectorAll("#thali-ops .th-opt").forEach(b=>{b.disabled=true;if(b.dataset.v===ans)b.classList.add("ok");else if(b===btn&&!ok)b.classList.add("bad")});
+if(ok){thScore++;sfx("win");$("thali-msg").textContent="Spot on! "+ans+" is on "+tomorrow+"’s menu.";mood("loving",2800);say(pick(["Bullseye! Your nose knows "+tomorrow+"’s menu.","Correct! "+ans+" confirmed for "+tomorrow+"!","Psychic tastebuds! "+ans+" it is."]),1);S.meta.thWins++;save();checkAwards()}
+else{sfx("buzz");$("thali-msg").textContent="Nope — it was "+ans+"!";mood("yuck",2500);say(pick(["Ooh, not quite! That was "+ans+".","Nice try, but those emojis screamed "+ans+"!","Wrong plate! "+ans+" is hiding under that lid."]),1)}
+$("thali-prog").textContent="Clue "+(thI+1)+"/"+thQ.length+" · "+thScore+" right";
+$("thali-next").textContent=thI+1<thQ.length?"Next clue":"Play new round";
+$("thali-next").hidden=false;
+}
+
+/* ---------- Midnight Snack Wheel ---------- */
+const SNACKS=[
+{n:"Maggi + Cheese",c:"#f4b22e",t:"#1b2a25",q:"2 AM Maggi with cheese? The universal hostel cure."},
+{n:"Parle-G & Chai",c:"#1f6b4f",t:"#fff",q:"Dunk fast before the biscuit sinks! Classic."},
+{n:"Canteen Puff",c:"#d4402a",t:"#fff",q:"Flaky pastry crumbs on the bedsheet. Worth it."},
+{n:"Cold Roti Roll",c:"#3b5b8c",t:"#fff",q:"Leftover roti with ketchup? Pure survival art."},
+{n:"PB Toast",c:"#8e44ad",t:"#fff",q:"Protein-packed midnight fuel. Warden approves."},
+{n:"Kurkure Raid",c:"#e67e22",t:"#fff",q:"Crunch loudly so the whole corridor wakes up."},
+{n:"Cup Noodles",c:"#16a085",t:"#fff",q:"Three minutes of boiling kettle suspense!"},
+{n:"Drink Water",c:"#475569",t:"#fff",q:"Just water and sleep? Sensible. Tragically sensible."}
+];
+let wRot=0,wBusy=false;
+function drawWheel(){
+const cx=110,cy=110,r=102,n=SNACKS.length,step=360/n;
+let html="";
+SNACKS.forEach((s,i)=>{
+const a0=(i*step-90)*Math.PI/180,a1=((i+1)*step-90)*Math.PI/180,am=((i+.5)*step-90)*Math.PI/180;
+const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+const tx=cx+r*.62*Math.cos(am),ty=cy+r*.62*Math.sin(am),deg=(i+.5)*step;
+html+='<path d="M'+cx+" "+cy+"L"+x0.toFixed(1)+" "+y0.toFixed(1)+"A"+r+" "+r+" 0 0 1 "+x1.toFixed(1)+" "+y1.toFixed(1)+'Z" fill="'+s.c+'" stroke="#fff" stroke-width="2"/>';
+html+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" fill="'+s.t+'" font-size="9.5" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate('+(deg-90)+" "+tx.toFixed(1)+" "+ty.toFixed(1)+')">'+esc(s.n)+"</text>";
+});
+html+='<circle cx="110" cy="110" r="16" fill="#1b2a25" stroke="#fff" stroke-width="3"/><circle cx="110" cy="110" r="5" fill="#f4b22e"/>';
+$("wheel-svg").innerHTML=html;
+}
+function spinWheel(){
+if(wBusy)return;wBusy=true;$("wheel-spin").disabled=true;$("wheel-res").textContent="Spinning…";
+const idx=Math.floor(Math.random()*SNACKS.length),step=360/SNACKS.length;
+const target=360-((idx+.5)*step);
+const extra=5*360+((target-(wRot%360)+360)%360);
+wRot+=extra;
+const rm=rmo();
+$("wheel-svg").style.transform="rotate("+wRot+"deg)";
+if(!rm){let ticks=0;const tiv=setInterval(()=>{ticks++;sfx("tick");if(ticks>=12)clearInterval(tiv)},220)}
+setTimeout(()=>{
+const win=SNACKS[idx];wBusy=false;$("wheel-spin").disabled=false;
+$("wheel-res").textContent="Result: "+win.n+" — "+win.q;
+sfx("win");mood(idx===7?"bored":"hungry",3500);say(win.n+"! "+win.q,1);
+S.meta.spins++;save();checkAwards();
+},rm?80:3450);
+}
+
 /* ---------- Campus ---------- */
 function renderCampus(){$("clist").innerHTML=S.c.length?S.c.map(c=>'<li class="cm'+(c.d?" done":"")+'"><div><b>'+esc(c.cat)+'</b> <span class="mut">'+c.t+"</span><p>"+esc(c.x)+'</p></div><div class="acts"><button data-act="ccopy" data-v="'+c.id+'">Copy</button><button data-act="cres" data-v="'+c.id+'">'+(c.d?"Reopen":"Mark resolved")+'</button><button data-act="cdel" data-v="'+c.id+'">Delete</button></div></li>').join(""):'<li class="mut">No complaints yet. Spot a problem? Log it above.</li>'}
 
-/* ---------- Stats ---------- */
+/* ---------- Stats + Weekly Report Card ---------- */
+let rcTms=[];
+function computeReport(a,m){
+if(!m.nr&&!m.nw)return{grade:"—",cls:"na",score:0,taste:null,waste:null,best:null,worst:null,lines:["Ahem! Clearing my stainless-steel throat…","I opened the kitchen ledger and… it’s blank!","Rate a few dishes or report plate waste on the Menu tab first.","Grade: Pending! Feed me data, then I’ll judge."]};
+const taste=m.nr?Math.round((m.ravg/5)*100):null;
+const waste=m.nw?Math.round(((m.wnone*100+m.wsome*55+m.wlots*10)/m.nw)):null;
+const score=taste!==null&&waste!==null?Math.round(taste*.65+waste*.35):(taste!==null?taste:waste);
+const grade=score>=92?"A+":score>=84?"A":score>=76?"B+":score>=68?"B":score>=56?"C":score>=44?"D":"F";
+const cls=score>=76?"":score>=56?"mid":"low";
+const best=a.length?a[0]:null,worst=a.length>1?a[a.length-1]:null;
+const lines=[
+"Ladies and gentlemen of the hostel… the Weekly Kitchen Report Card is IN!",
+taste!==null?("Taste score: "+taste+"%. "+(best?"Star of the week: "+best.k+" ("+best.a.toFixed(1)+"/5). ":"")+(worst?"Needs rescue: "+worst.k+" ("+worst.a.toFixed(1)+"/5).":"")):"No dish ratings yet, so I’m judging purely by the dustbins.",
+waste!==null?("Waste efficiency: "+waste+"% across "+m.nw+" reports. "+(waste>=75?"Clean plates everywhere — proud!":waste>=50?"Some leftovers piling up.":"The dustbins are doing overtime!")):"No waste reports logged yet.",
+"Final Kitchen Grade: "+grade+" ("+score+"/100)! "+(score>=84?"Give the cook a standing ovation!":score>=68?"Solid mess week — room for extra paneer.":score>=56?"Survivable, barely. Pass the pickle.":"Emergency mess committee meeting NOW!")
+];
+return{grade,cls,score,taste,waste,best,worst,lines};
+}
+function readReportDramatically(){
+rcTms.forEach(clearTimeout);rcTms=[];
+const t={};for(const d in S.r)for(const m in S.r[d])for(const x in S.r[d][m]){const o=t[x]||(t[x]={s:0,n:0});o.s+=S.r[d][m][x];o.n++}
+const a=Object.entries(t).map(([k,v])=>({k,a:v.s/v.n,n:v.n})).sort((p,q)=>q.a-p.a);
+const rep=computeReport(a,metrics());
+const st=$("rc-stage");if(!st)return;
+st.hidden=false;
+const moods=["nervous",rep.taste!==null&&rep.taste<55?"yuck":"happy",rep.waste!==null&&rep.waste<55?"annoyed":"loving",rep.score>=76?"loving":rep.score>=56?"smug":"shocked"];
+rep.lines.forEach((line,i)=>{
+rcTms.push(setTimeout(()=>{
+st.textContent="Tom: “"+line+"”";
+lastT=0;mood(moods[i]||"happy",3000);say(line,1);
+if(i===rep.lines.length-1)sfx(rep.score>=68?"win":rep.score>0?"buzz":"clank");else sfx("clank");
+},i*2700));
+});
+}
 function renderStats(){const t={};for(const d in S.r)for(const m in S.r[d])for(const x in S.r[d][m]){const o=t[x]||(t[x]={s:0,n:0});o.s+=S.r[d][m][x];o.n++}
 const a=Object.entries(t).map(([k,v])=>({k,a:v.s/v.n,n:v.n})).sort((p,q)=>q.a-p.a);
 const dw=DAYS.map(d=>{const c={none:0,some:0,lots:0};MEALS.forEach(m=>{const w=(S.w[d]||{})[m];if(w)c[w]++});return{d,c,p:c.some+2*c.lots,n:c.none+c.some+c.lots}});
-const nr=a.reduce((s,x)=>s+x.n,0),nw=dw.reduce((s,x)=>s+x.n,0),sk=Object.values(S.k).reduce((s,o)=>s+Object.values(o).filter(Boolean).length,0);
-$("tab-stats").innerHTML='<div class="tiles"><div class="tile"><b>'+nr+'</b>ratings</div><div class="tile"><b>'+nw+'</b>waste reports</div><div class="tile"><b>'+sk+'</b>meals skipped</div></div>'+
+const m=metrics(),rep=computeReport(a,m);
+const bhtml=BADGES.map(b=>{const on=b.ok(m);return'<div class="bitem'+(on?" on":"")+'"><span>'+b.ico+'</span><b>'+b.name+'</b><small>'+(on?"Unlocked!":b.desc)+"</small></div>"}).join("");
+$("tab-stats").innerHTML='<div class="tiles"><div class="tile"><b>'+m.nr+'</b>ratings</div><div class="tile"><b>'+m.nw+'</b>waste reports</div><div class="tile"><b>'+m.sk+'</b>meals skipped</div></div>'+
+'<div class="card" id="rc-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Weekly Kitchen Report Card</h2><button class="btn" data-act="rcread">'+IC.mega+' Read dramatically</button></div>'+
+'<div class="rc-top"><div class="rc-grade '+rep.cls+'">'+rep.grade+'</div><div style="flex:1;min-width:180px"><b>'+(rep.score?("Overall score: "+rep.score+"/100"):"No ratings or waste reports yet")+'</b><p class="mut" style="margin:3px 0 0">'+(rep.taste!==null?"Taste "+rep.taste+"%":"Taste —")+" · "+(rep.waste!==null?"Waste efficiency "+rep.waste+"%":"Waste —")+(rep.best?" · Top: "+esc(rep.best.k):"")+'</p></div></div>'+
+'<div class="rc-stage" id="rc-stage" hidden role="status" aria-live="polite"></div></div>'+
+'<div class="two"><div class="card"><h2>Streaks &amp; Badges</h2><p class="mut" style="margin:0 0 6px">Current streak: <b>'+m.st+' day'+(m.st===1?"":"s")+'</b> · Best: <b>'+m.best+'</b>. Rate a meal daily to unlock titles.</p><div class="bgrid">'+bhtml+'</div></div>'+
+'<div class="card"><h2>Tom’s Wardrobe</h2><p class="mut" style="margin:0 0 6px">Streaks and ratings unlock outfits Tom wears across the entire board.</p><div class="wgrid" id="wgrid-stats"></div></div></div>'+
 (a.length>1?'<p class="card"><b>'+esc(a[0].k)+"</b> is the favourite at "+a[0].a.toFixed(1)+". <b>"+esc(a[a.length-1].k)+"</b> needs work at "+a[a.length-1].a.toFixed(1)+".</p>":"")+
 '<div class="two"><div class="card"><h2>Dishes, best to worst</h2>'+(a.length?a.map(x=>'<div class="bar"><span>'+esc(x.k)+'</span><span class="track"><b style="width:'+x.a/5*100+'%"></b></span><span>'+x.a.toFixed(1)+" ("+x.n+")</span></div>").join(""):'<p class="mut">Nothing rated yet. Rate a dish on the Menu tab.</p>')+
-'</div><div class="card"><h2>Waste by day</h2><p class="mut">Green none, yellow some, red lots. Score = some + 2 × lots.</p>'+dw.map(x=>'<div class="bar"><span>'+x.d+'</span><span class="track"><b style="width:'+x.c.none*25+'%"></b><b class="s" style="width:'+x.c.some*25+'%"></b><b class="l" style="width:'+x.c.lots*25+'%"></b></span><span>'+(x.n?x.p:"–")+"</span></div>").join("")+"</div></div>"}
+'</div><div class="card"><h2>Waste by day</h2><p class="mut">Green none, yellow some, red lots. Score = some + 2 × lots.</p>'+dw.map(x=>'<div class="bar"><span>'+x.d+'</span><span class="track"><b style="width:'+x.c.none*25+'%"></b><b class="s" style="width:'+x.c.some*25+'%"></b><b class="l" style="width:'+x.c.lots*25+'%"></b></span><span>'+(x.n?x.p:"–")+"</span></div>").join("")+"</div></div>";
+renderWardrobe();}
+
+/* ---------- Dish Showdown ---------- */
+const SD_POOL=["Samosa","Pav Bhaji","Paneer Butter Masala","Veg Biryani","Aloo Paratha","Masala Dosa","Maggi","Bread Pakora","Chole","Rajma Masala","Gulab Jamun","Idli & Sambar"];
+const SD_EMO=Object.assign({"Gulab Jamun":"🤎🍯"},EMOJI);
+let sdList=[],sdNext=[],sdIdx=0,sdRound=1;
+function sdStart(){
+const base=["Samosa","Pav Bhaji",...shuf(SD_POOL.filter(x=>x!=="Samosa"&&x!=="Pav Bhaji")).slice(0,6)];
+sdList=base;sdNext=[];sdIdx=0;sdRound=1;sdRender("Tap a dish to send it to the next round!");
+}
+function sdRender(msg){
+const rn=sdList.length===2?"Grand Final":sdList.length===4?"Semifinals":"Quarterfinals";
+if(sdList.length===1){
+const ch=sdList[0];
+$("sd-round").textContent="Champion crowned!";
+$("sd-arena").innerHTML='<div class="sd-champ"><span class="sde">'+(SD_EMO[ch]||"🏆")+'</span><h3>'+esc(ch)+'</h3><p class="mut" style="margin:4px 0 0">Undisputed Hostel Mess Champion</p></div>';
+$("sd-msg").textContent=msg||ch+" takes the trophy!";
+$("sd-hist").textContent="Champions crowned: "+S.meta.sdWins+(S.meta.sdLast?" · Last: "+S.meta.sdLast:"");
+return;
+}
+const a=sdList[sdIdx],b=sdList[sdIdx+1],mnum=sdIdx/2+1,mtot=sdList.length/2;
+$("sd-round").textContent=rn+" · Match "+mnum+" of "+mtot;
+$("sd-arena").innerHTML='<div class="sd-arena"><button class="sd-btn" data-act="sdpick" data-v="0"><span class="sde">'+(SD_EMO[a]||"🍽️")+'</span><span>'+esc(a)+'</span></button><div class="sd-vs">VS</div><button class="sd-btn" data-act="sdpick" data-v="1"><span class="sde">'+(SD_EMO[b]||"🍽️")+'</span><span>'+esc(b)+"</span></button></div>";
+if(msg!==undefined)$("sd-msg").textContent=msg;
+$("sd-hist").textContent=S.meta.sdWins?("Champions crowned: "+S.meta.sdWins+(S.meta.sdLast?" · Last: "+S.meta.sdLast:"")):"";
+}
+function sdPick(i){
+const a=sdList[sdIdx],b=sdList[sdIdx+1],w=i===0?a:b,l=i===0?b:a;
+sdNext.push(w);sdIdx+=2;
+if(sdIdx>=sdList.length){sdList=sdNext;sdNext=[];sdIdx=0;sdRound++}
+if(sdList.length===1){
+S.meta.sdWins++;S.meta.sdLast=w;save();
+sfx("win");mood("loving",3600);say(w+" wins the Dish Showdown! Bow before the champ!",1);
+sdRender(w+" defeated "+l+" in the final!");
+checkAwards();
+}else{
+sfx("clank");mood("happy");say(w+" knocks out "+l+"! Tough crowd.",1);
+sdRender(w+" beats "+l+" and advances!");
+}
+}
 
 /* ---------- Actions ---------- */
 document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(b)ev("click");const x=e.target.closest("[data-act]");if(!x)return;const a=x.dataset.act,v=x.dataset.v,m=x.dataset.m;
 if(a==="tab"){tab=v;if(tab!=="game"&&G)setMood("happy");seat(tab==="game"&&!!G);if(tab==="game"&&G)tmood();["menu","campus","stats","feedback","game","roast"].forEach(k=>{$("tab-"+k).hidden=k!==tab});document.querySelectorAll(".tabs button").forEach(t=>t.classList.toggle("on",t.dataset.v===tab));if(tab==="stats")renderStats()}
-else if(a==="day"){day=v;renderMenu()}
-else if(a==="rate"){const dish=MENU[day][m][+x.dataset.i];if(rt(day,m,dish))return;((S.r[day]=S.r[day]||{})[m]=S.r[day][m]||{})[dish]=+v;save();renderMenu();
-if(+v>=4){mood("loving",3500);say(pick(SP.hi),1)}else if(+v<=2){mood("yuck",3500);say(pick(SP.lo),1)}else{mood("happy");say(pick(SP.mid),1)}}
-else if(a==="waste"){(S.w[day]=S.w[day]||{})[m]=v;save();renderMenu();if(v==="lots"){mood("yuck",3500);say(pick(SP.lots),1)}else if(v==="none"){mood("loving",3000);say(pick(SP.none),1)}}
-else if(a==="skip"){const o=S.k[day]=S.k[day]||{};o[m]=!o[m];save();renderMenu();if(o[m])say(pick(SP.skip),1)}
-else if(a==="csave"){const t=$("ctxt").value.trim();if(!t){$("ctxt").focus();return}S.c.unshift({id:Date.now(),cat:$("ccat").value,x:t,t:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"}),d:0});$("ctxt").value="";save();renderCampus();say(pick(SP.cmp),1)}
+else if(a==="day"){day=v;sfx("clank");renderMenu()}
+else if(a==="rate"){const dish=MENU[day][m][+x.dataset.i];if(rt(day,m,dish))return;((S.r[day]=S.r[day]||{})[m]=S.r[day][m]||{})[dish]=+v;touchStreak();save();renderMenu();sfx("clank");
+if(+v>=4){mood("loving",3500);say(pick(SP.hi),1)}else if(+v<=2){mood("yuck",3500);say(pick(SP.lo),1)}else{mood("happy");say(pick(SP.mid),1)}checkAwards()}
+else if(a==="waste"){(S.w[day]=S.w[day]||{})[m]=v;save();renderMenu();sfx("clank");if(v==="lots"){mood("yuck",3500);say(pick(SP.lots),1)}else if(v==="none"){mood("loving",3000);say(pick(SP.none),1)}checkAwards()}
+else if(a==="skip"){const o=S.k[day]=S.k[day]||{};o[m]=!o[m];save();renderMenu();sfx("clank");if(o[m])say(pick(SP.skip),1);checkAwards()}
+else if(a==="csave"){const t=$("ctxt").value.trim();if(!t){$("ctxt").focus();return}S.c.unshift({id:Date.now(),cat:$("ccat").value,x:t,t:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"}),d:0});$("ctxt").value="";save();renderCampus();sfx("clank");say(pick(SP.cmp),1)}
 else if(a==="cres"){const c=S.c.find(i=>i.id==v);if(c)c.d=c.d?0:1;save();renderCampus()}
 else if(a==="cdel"){S.c=S.c.filter(i=>i.id!=v);save();renderCampus()}
-else if(a==="ccopy"){const c=S.c.find(i=>i.id==v);try{navigator.clipboard.writeText("Complaint ("+c.cat+", "+c.t+"): "+c.x);x.textContent="Copied"}catch(err){x.textContent="Copy failed"}}});
+else if(a==="ccopy"){const c=S.c.find(i=>i.id==v);try{navigator.clipboard.writeText("Complaint ("+c.cat+", "+c.t+"): "+c.x);x.textContent="Copied"}catch(err){x.textContent="Copy failed"}}
+else if(a==="hat"){const h=HATS.find(o=>o.id===v);if(!h||!h.ok(metrics()))return;S.meta.hat=v;save();renderWardrobe();sfx("clank");mood("loving",2400);say(h.say,1)}
+else if(a==="thpick"){thPick(x,v)}
+else if(a==="thnext"){if(thI+1<thQ.length){thI++;thRender()}else thInit()}
+else if(a==="wspin"){spinWheel()}
+else if(a==="jwheel"){if(tab!=="menu")document.querySelector('.tabs [data-v="menu"]').click();$("wheel-card").scrollIntoView({behavior:rmo()?"auto":"smooth",block:"center"})}
+else if(a==="sdpick"){sdPick(+v)}
+else if(a==="sdreset"){sfx("clank");sdStart()}
+else if(a==="rcread"){readReportDramatically()}});
 $("note").addEventListener("input",e=>{S.n[day]=e.target.value;save()});
 
 /* ---------- Submit (dodges 3 times on mouse, never blocks keyboard or touch) ---------- */
@@ -447,7 +807,7 @@ if(dodge<=3){let nx,ny,k=0;do{nx=Math.max(cx+8-r.left,Math.min(cx+innerWidth-8-r
 cx=nx;cy=ny;sb.style.transform="translate("+cx+"px,"+cy+"px)";mood("shocked",1500);say(SP.chase[dodge-1],1);if(dodge===3)setTimeout(()=>mood("annoyed",8000),1600)}
 else{sb.style.transform="none";cx=cy=0;say("Fine. You win.",1)}},{passive:true});
 sb.addEventListener("click",()=>{const r=Object.values(S.r[day]||{}).reduce((s,o)=>s+Object.keys(o).length,0),w=Object.keys(S.w[day]||{}).length;
-$("status").textContent="Saved: "+r+" ratings, "+w+" waste reports for "+day;clearTimeout(st);st=setTimeout(()=>$("status").textContent="",3500);mood("loving",3000);say(pick(SP.sub),1)});
+$("status").textContent="Saved: "+r+" ratings, "+w+" waste reports for "+day;clearTimeout(st);st=setTimeout(()=>$("status").textContent="",3500);sfx("win");mood("loving",3000);say(pick(SP.sub),1)});
 
 /* ---------- Hire or Fire: Tom (candidate) vs Zippy of QuickBite (interviewer) ---------- */
 const GK="hostel_mess_interview_v1";let rec={w:0,l:0};try{rec=Object.assign(rec,JSON.parse(localStorage.getItem(GK)||"{}"))}catch(e){}
@@ -492,6 +852,7 @@ function answer(k,txt){if(!G||G.busy)return;G.busy=true;clearInterval(G.iv);cons
 if(k==="w"){G.st++;G.w2++;pd=D.w;if(G.st>=3){pd*=2;G.st=0;extra=" COMBO, double damage!"}}
 else if(k==="s"){G.st=0;pd=D.s}else if(k==="c"){G.st=0;cd=D.c}else if(k==="t"){G.st=0;cd=15}else{G.w2=0;pd=40}
 G.p=Math.max(0,G.p-pd);G.c=Math.max(0,G.c-cd);updM();$("rl").textContent="Zippy: "+pick(GR[k])+extra;
+sfx(pd?"clank":"buzz");
 $(pd?"pw":"cw").classList.add("hit");setTimeout(()=>{$("pw").classList.remove("hit");$("cw").classList.remove("hit")},550);
 rival(G.p>60?"smug":G.p>30?"annoyed":"furious");say(k==="t"?"Um… I… was thinking.":txt,1);
 if(k==="w"||k==="x"){setMood("loving",1300);setTimeout(()=>G&&tmood(),1400)}else tmood();
@@ -499,6 +860,7 @@ if(G.p<=0)setTimeout(()=>end(true),1500);else if(G.c<=0)setTimeout(()=>end(false
 function seat(on){if(on){$("ts").appendChild(tom);tom.classList.add("in")}else{tom.classList.remove("in");document.body.appendChild(tom)}}
 function next(){if(!G)return;G.i++;if(G.i%G.q.length===0)G.q=shuf(G.q);ask()}
 function end(win){clearInterval(G.iv);clearInterval(G.ty);if(win)rec.w++;else rec.l++;try{localStorage.setItem(GK,JSON.stringify(rec))}catch(e){}recTxt();
+sfx(win?"win":"buzz");
 $("et").textContent=win?"YOU’RE HIRED!":"We’ll get back to you…";
 $("es").textContent=win?"Zippy’s patience hit zero after "+G.n+" questions. "+(rec.w===1?"Employee of the Month badge unlocked on the main page!":"Another win for Tiffin Tom."):"Tom’s confidence ran out after "+G.n+" questions. Chin up, there’s always a rematch.";
 rk.rv1=win?"beaten":"smug";$("rv1").innerHTML=rivalSVG(rk.rv1);setMood(win?"loving":"yuck",4000);show("end");seat(false);G=null}
@@ -565,11 +927,11 @@ const T=[["h1","shake"],["#serving","crack"],[".tmx","fall"],[".tabs","tilt"],["
 const els=T.map(x=>[document.querySelector(x[0]),x[1]]).filter(x=>x[0]&&x[0].offsetParent!==null&&x[0].getBoundingClientRect().top<innerHeight);
 const rm=rmo(),D=rm?1:3500,S=rm?0:1500;
 els.forEach((x,i)=>{const el=x[0],dl=els.length>1?S*i/(els.length-1):0;el.style.willChange="transform";const a=el.animate(breakFrames(x[1],el),{duration:D,delay:dl,fill:"both",easing:"ease-in-out"});TK.list.push({el,a});if(x[1]==="crack")crackIn(el,dl+D*.4,rm?1:900)});
-setTimeout(()=>{if(!TR)return;lastT=0;const cg=document.createElement("div");cg.className="cage";cg.id="cage";cg.innerHTML='<button class="lk" id="lk" type="button" aria-label="Padlock on Tiffin Tom’s cage">🔒</button>';$("an").appendChild(cg);TK.cage=cg;
+setTimeout(()=>{if(!TR)return;lastT=0;const cg=document.createElement("div");cg.className="cage";cg.id="cage";cg.innerHTML='<button class="lk" id="lk" type="button" aria-label="Padlock on Tiffin Tom\u2019s cage">🔒</button>';$("an").appendChild(cg);TK.cage=cg;
 if(!rmo())cg.animate([{transform:"translateY(-160px)",opacity:0},{transform:"none",opacity:1}],{duration:500,easing:"cubic-bezier(.3,1.4,.6,1)"});
 mood("scared");say(TK0,1)},rm?50:D*.6);
 setTimeout(()=>{if(!TR)return;const b=document.createElement("div");b.className="rvb";b.id="rvb";b.setAttribute("role","region");b.setAttribute("aria-label","QuickBite takeover notice");
-b.innerHTML='<div class="rvm" id="rvbm">'+rivalSVG("smug")+'</div><div><b class="rvn">QuickBite</b><p class="rvt">“Don’t worry, we fixed it.”</p><p class="rvs">Faster than a 40-minute roti. Tiffin Tom’s board: five stars for the dal, zero for speed.</p><p class="rvh">Psst: Tom whispers if you hover over him.</p><span class="sr">Tiffin Tom is locked in a cage. To rescue him, type the word LADLE, or click the padlock on his cage three times.</span></div>';document.body.appendChild(b);TK.rv=b;
+b.innerHTML='<div class="rvm" id="rvbm">'+rivalSVG("smug")+'</div><div><b class="rvn">QuickBite</b><p class="rvt">\u201cDon\u2019t worry, we fixed it.\u201d</p><p class="rvs">Faster than a 40-minute roti. Tiffin Tom\u2019s board: five stars for the dal, zero for speed.</p><p class="rvh">Psst: Tom whispers if you hover over him.</p><span class="sr">Tiffin Tom is locked in a cage. To rescue him, type the word LADLE, or click the padlock on his cage three times.</span></div>';document.body.appendChild(b);TK.rv=b;
 if(!rmo())b.animate([{transform:"translateY(140%)",opacity:0},{transform:"none",opacity:1}],{duration:600,easing:"cubic-bezier(.2,1,.3,1)"})},rm?100:5000);
 let pi=0;TK.pl=setInterval(()=>{if(TR){say(PLEA[pi++%PLEA.length],1)}},4200)}
 window.startTakeover=startTakeover;
@@ -577,63 +939,67 @@ function rescue(){if(!TR||!TK||TK.busy)return;TK.busy=true;clearInterval(TK.pl);
 K.list.concat(K.crk).forEach(o=>{o.a.updatePlaybackRate(-2.2);o.a.play()});
 if(K.rv){$("rvbm").innerHTML=rivalSVG("beaten");if(!rmo())K.rv.animate([{transform:"none",opacity:1},{transform:"translateY(60px) scale(.85)",opacity:0}],{duration:700,delay:700,fill:"forwards"})}
 if(K.cage&&!rmo())K.cage.animate([{transform:"none",opacity:1},{transform:"translateY(-140px)",opacity:0}],{duration:700,fill:"forwards"});
-TR=false;lastT=0;mood("happy");say("FREE! Thank you! Everything is back in place.",1);
+TR=false;lastT=0;sfx("win");mood("happy");say("FREE! Thank you! Everything is back in place.",1);
 const done=()=>{K.list.forEach(o=>{o.a.cancel();o.el.style.willChange=""});K.crk.forEach(o=>{o.a.cancel();o.c.remove();if(o.pos!==null)o.el.style.position=o.pos});if(K.rv)K.rv.remove();if(K.cage)K.cage.remove();document.documentElement.classList.remove("hx");TK=null};
 Promise.all(K.list.concat(K.crk).map(o=>o.a.finished)).then(()=>setTimeout(done,1300)).catch(done)}
 window.rescueTom=rescue;
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#lk")){if(!TR)return;lkc++;if(lkc>=3)rescue();else say(PADL[lkc-1],1)}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#lk")){if(!TR)return;lkc++;sfx("clank");if(lkc>=3)rescue();else say(PADL[lkc-1],1)}});
 document.addEventListener("keydown",e=>{if(!TR||e.key.length!==1)return;kbuf=(kbuf+e.key.toLowerCase()).slice(-5);if(kbuf==="ladle")rescue()});
 setTimeout(startTakeover,30000+Math.random()*30000);
 
 /* ---------- Init ---------- */
 $("dateline").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
 const dark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
-$("theme").textContent=dark()?"Light mode":"Dark mode";
-$("theme").onclick=()=>{const d=dark();document.documentElement.dataset.theme=d?"light":"dark";$("theme").textContent=d?"Dark mode":"Light mode"};
+function paintTheme(){const d=dark();$("theme").innerHTML=d?IC.sun:IC.moon;$("theme").setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");$("theme").title=d?"Light mode":"Dark mode"}
+paintTheme();
+$("theme").onclick=()=>{const d=dark();document.documentElement.dataset.theme=d?"light":"dark";paintTheme();sfx("clank")};
 $("ccat").innerHTML=CATS.map(c=>"<option>"+c+"</option>").join("");
 $("notices").innerHTML=NOTICES.map(n=>'<div class="nt">'+esc(n)+"</div>").join("");
 $("contacts").innerHTML=CONTACTS.map(c=>'<a class="ct" href="tel:'+c[1]+'"><span>'+c[0]+"</span><b>"+c[1]+"</b></a>").join("");
-const sv=serving();setInterval(serving,30000);renderMenu();renderCampus();blink();activity();
-if(sv){mood("hungry");say("Smells like "+sv+"! Go eat while it’s hot.",1)}else mood("happy");
+const sv=serving();setInterval(serving,30000);renderMenu();renderCampus();drawWheel();thInit();sdStart();checkAwards(true);blink();activity();
+if(sv){mood("hungry");say("Smells like "+sv+"! Go eat while it\u2019s hot.",1)}else mood("happy");
 
-/* ---------- Drop 7: The Bouncer ---------- */
-const BQ=[["I’m made of steel, I have a lid but no head, and I carry your dinner in tiers. What am I?",["tiffin","tiffin box","tiffin carrier","dabba","lunch box","lunchbox"]],
-["You stand in me twice a day, and I move slower than the warden’s mood. What am I?",["queue","line","mess queue","lunch queue","dinner queue"]],
-["I’m yellow, I’m served daily, and I’m either thin as water or thick as cement. What am I?",["dal","daal","dal tadka"]],
-["I’m round and flat, I puff up when hot, and I vanish before you reach the counter. What am I?",["roti","rotis","chapati","chapatti","phulka"]],
-["I’m a sweet brown ball floating in syrup, and someone always takes the last one. What am I?",["gulab jamun","gulabjamun","jamun","gulab jamuns"]],
-["Fill in the blank: Hostel Mess ____. It’s where you rate the food.",["board","mess board","hostel mess board"]]];
-const BWRONG=["Nope. Even the toaster knew that one.","Wrong! My lid is raised in disappointment.","Try again. The dal believes in you more than I do.","That’s not it. Did you skip breakfast?","Incorrect. Security is not impressed.","Bzzt! Bring me a better answer."],BWELC=["Correct! Welcome in. Mind the hot dal.","You may pass. Plates are on the left."];
+/* ---------- Drop 7: The Bouncer (+ Hint Button) ---------- */
+const BQ=[["I\u2019m made of steel, I have a lid but no head, and I carry your dinner in tiers. What am I?",["tiffin","tiffin box","tiffin carrier","dabba","lunch box","lunchbox"]],
+["You stand in me twice a day, and I move slower than the warden\u2019s mood. What am I?",["queue","line","mess queue","lunch queue","dinner queue"]],
+["I\u2019m yellow, I\u2019m served daily, and I\u2019m either thin as water or thick as cement. What am I?",["dal","daal","dal tadka"]],
+["I\u2019m round and flat, I puff up when hot, and I vanish before you reach the counter. What am I?",["roti","rotis","chapati","chapatti","phulka"]],
+["I\u2019m a sweet brown ball floating in syrup, and someone always takes the last one. What am I?",["gulab jamun","gulabjamun","jamun","gulab jamuns"]],
+["Fill in the blank: Hostel Mess ____. It\u2019s where you rate the food.",["board","mess board","hostel mess board"]]];
+const BWRONG=["Nope. Even the toaster knew that one.","Wrong! My lid is raised in disappointment.","Try again. The dal believes in you more than I do.","That\u2019s not it. Did you skip breakfast?","Incorrect. Security is not impressed.","Bzzt! Bring me a better answer."],BWELC=["Correct! Welcome in. Mind the hot dal.","You may pass. Plates are on the left."];
 let bi=-1,bq=null,bw=0,bUntil=0,bIv=0;
 const bnorm=s=>s.toLowerCase().replace(/[^a-z\s]/g," ").replace(/\b(a|an|the)\b/g," ").replace(/\s+/g," ").trim();
-function bAsk(){let i;do{i=Math.floor(Math.random()*BQ.length)}while(i===bi);bi=i;bq=BQ[i];$("gq").textContent=bq[0]}
-function bTick(){const s=Math.ceil((bUntil-Date.now())/1000);if(s<=0){clearInterval(bIv);bIv=0;bw=0;$("ga").disabled=$("gb").disabled=false;$("gl").textContent="";$("gm").textContent="Fine. New riddle. Don’t waste it.";bAsk();lastT=0;mood("happy");say("Lockout over. New riddle, same me.",1);$("ga").focus();return}$("gl").textContent="Locked out. Try again in "+s+"s"}
-function bOpen(){clearInterval(bIv);bIv=0;$("ga").disabled=$("gb").disabled=true;$("gl").textContent="";$("gm").textContent="Correct! Stepping aside…";lastT=0;mood("loving",3000);say(pick(BWELC),1);
+function bAsk(){let i;do{i=Math.floor(Math.random()*BQ.length)}while(i===bi);bi=i;bq=BQ[i];$("gq").textContent=bq[0];const h=$("ghint");if(h){h.hidden=true;h.disabled=false}}
+function bTick(){const s=Math.ceil((bUntil-Date.now())/1000);if(s<=0){clearInterval(bIv);bIv=0;bw=0;$("ga").disabled=$("gb").disabled=false;$("gl").textContent="";$("gm").textContent="Fine. New riddle. Don\u2019t waste it.";bAsk();lastT=0;mood("happy");say("Lockout over. New riddle, same me.",1);$("ga").focus();return}$("gl").textContent="Locked out. Try again in "+s+"s"}
+function bOpen(){clearInterval(bIv);bIv=0;$("ga").disabled=$("gb").disabled=true;$("ghint").hidden=true;$("gl").textContent="";$("gm").textContent="Correct! Stepping aside…";sfx("win");lastT=0;mood("loving",3000);say(pick(BWELC),1);
 const rm=rmo();$("gts").classList.add("open");const a=tom.animate([{transform:"none"},{transform:"translateX(-130px) rotate(-8deg)"}],{duration:rm?1:600,fill:"forwards",easing:"ease-out"});
 setTimeout(()=>{a.cancel();tom.classList.remove("in");document.body.appendChild(tom);const g=$("gate");document.querySelector(".wrap").inert=false;BG=false;g.animate([{opacity:1},{opacity:0}],{duration:rm?1:400,fill:"forwards"}).finished.then(()=>g.remove(),()=>g.remove());activity()},rm?100:1800)}
 (function(){const g=document.createElement("div");g.id="gate";g.setAttribute("role","dialog");g.setAttribute("aria-modal","true");g.setAttribute("aria-labelledby","gtl");
-g.innerHTML='<div class="gbox"><p class="gtag">Hostel Mess Board · Security</p><h2 id="gtl">Halt! Answer to enter.</h2><div class="gts" id="gts"></div><p class="gq" id="gq"></p><form id="gf" autocomplete="off"><label for="ga" class="sr">Your answer</label><input id="ga" placeholder="Type your answer" autocomplete="off"><button class="btn" id="gb" type="submit">Answer</button></form><p class="gm" id="gm" role="status" aria-live="polite"></p><p class="gl" id="gl" role="timer" aria-live="off"></p></div>';
+g.innerHTML='<div class="gbox"><p class="gtag">Hostel Mess Board · Security</p><h2 id="gtl">Halt! Answer to enter.</h2><div class="gts" id="gts"></div><p class="gq" id="gq"></p><form id="gf" autocomplete="off"><label for="ga" class="sr">Your answer</label><input id="ga" placeholder="Type your answer" autocomplete="off"><button class="btn" id="gb" type="submit">Answer</button></form><div class="g-aux"><button class="ghost" id="ghint" type="button" hidden>'+IC.bulb+' Hint from Tom</button></div><p class="gm" id="gm" role="status" aria-live="polite"></p><p class="gl" id="gl" role="timer" aria-live="off"></p></div>';
 document.body.appendChild(g);BG=true;document.querySelector(".wrap").inert=true;tom.classList.add("in");$("gts").appendChild(tom);bAsk();
+$("ghint").addEventListener("click",()=>{if(!BG||bIv||!bq)return;const ans=bq[1][0],len=ans.replace(/\s/g,"").length,w=ans.includes(" ")?" ("+ans.split(" ").map(x=>x.length).join("+")+" letters)":" ("+len+" letters)";
+const tip="Psst\u2026 starts with \u201c"+ans[0].toUpperCase()+"\u201d"+w+".";
+$("ghint").disabled=true;$("gm").textContent=tip;sfx("hint");lastT=0;mood("happy");say(tip,1);$("ga").focus()});
 $("gf").addEventListener("submit",e=>{e.preventDefault();if(!BG||bIv)return;const a=bnorm($("ga").value);if(!a){$("ga").focus();return}
 if(bq[1].includes(a)){bOpen();return}
-bw++;$("ga").value="";
-if(bw>=3){bUntil=Date.now()+15000;$("ga").disabled=$("gb").disabled=true;$("gm").textContent="Three strikes! Security is taking 15 seconds off from you.";lastT=0;mood("annoyed",15000);say("Three strikes! Out you go for 15 seconds.",1);bTick();bIv=setInterval(bTick,250)}
-else{const l=pick(BWRONG);$("gm").textContent=l+" ("+(3-bw)+" attempt"+(3-bw===1?"":"s")+" left)";mood("annoyed",1500);say(l,1);$("ga").focus()}});
+bw++;$("ga").value="";sfx("buzz");
+if(bw>=3){bUntil=Date.now()+15000;$("ga").disabled=$("gb").disabled=true;$("ghint").hidden=true;$("gm").textContent="Three strikes! Security is taking 15 seconds off from you.";lastT=0;mood("annoyed",15000);say("Three strikes! Out you go for 15 seconds.",1);bTick();bIv=setInterval(bTick,250)}
+else{const l=pick(BWRONG);$("gm").textContent=l+" ("+(3-bw)+" attempt"+(3-bw===1?"":"s")+" left)";$("ghint").hidden=false;mood("annoyed",1500);say(l,1);$("ga").focus()}});
 lastT=0;mood("happy");say("Halt! Nobody enters the mess without answering my riddle.",1);setTimeout(()=>$("ga").focus(),60)})();
+
 /* ---------- Drop 8: Roast My Form ---------- */
 Object.assign(MO,{smug:{l:"Smug",b:[10,2,-16,-7],lid:.46,m:"M49 87Q62 92 75 79",f:"none",ck:.5,a:"wig"}});
-const isoDay=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const no=(r,f)=>({r,f});
 /* Each field lists its rules in order; the first one that fails wins. Roast the input, never the person. */
 const RULES={
-name:v=>!v?no("An empty name box? Even the leftover idli gets a label.","Type your guest’s name, like Asha Rao.")
-:/[^\p{L}\p{M}‌‍ .'’-]/u.test(v)?no("Digits or symbols in a name box? This isn’t a Wi-Fi password.","Use letters only. Spaces, dots, hyphens and apostrophes are fine.")
+name:v=>!v?no("An empty name box? Even the leftover idli gets a label.","Type your guest\u2019s name, like Asha Rao.")
+:/[^\p{L}\p{M}\u200c\u200d .'\u2019-]/u.test(v)?no("Digits or symbols in a name box? This isn\u2019t a Wi-Fi password.","Use letters only. Spaces, dots, hyphens and apostrophes are fine.")
 :(v.match(/[\p{L}\p{M}]/gu)||[]).length<2?no("That entry stopped before it started.","Enter at least 2 letters.")
 :v.length>60?no("This box has turned into a scroll.","Shorten it to 60 characters or fewer. Initials are welcome."):null,
-email:v=>!v?no("A blank email. Shall I send your pass by pigeon?","Type an address like name@example.com.")
-:/\s/.test(v)?no("Spaces in an email? It’s an address, not a poem.","Remove the spaces, like name@example.com.")
-:!/^[^@]+@[^@.]+(\.[^@.]+)+$/.test(v)?no("That’s not an email, that’s a cry for help.","Try name@example.com."):null,
-phone:v=>{if(!v)return no("No number? I’d shout across campus, but I only have a lid.","Enter a 10-digit mobile number, like 98765 43210.");
+email:v=>!v?no("A blank email. Shall I send your pass by pigeon?","Type an address like [name@example.com](mailto:name@example.com).")
+:/\s/.test(v)?no("Spaces in an email? It\u2019s an address, not a poem.","Remove the spaces, like [name@example.com](mailto:name@example.com).")
+:!/^[^@]+@[^@.]+(\.[^@.]+)+$/.test(v)?no("That\u2019s not an email, that\u2019s a cry for help.","Try [name@example.com](mailto:name@example.com)."):null,
+phone:v=>{if(!v)return no("No number? I\u2019d shout across campus, but I only have a lid.","Enter a 10-digit mobile number, like 98765 43210.");
 if(!/^\+?[\d\s()-]+$/.test(v))return no("Letters or odd symbols in a phone number? My keypad just fainted.","Use digits only, like 98765 43210.");
 let d=v.replace(/\D/g,"");if(v[0]==="+"){if(d.slice(0,2)!=="91")return no("My little dialler only knows one country code.","Use +91 or leave the code out, then 10 digits.");d=d.slice(2)}else if(d.length===12&&d.slice(0,2)==="91")d=d.slice(2);else if(d.length===11&&d[0]==="0")d=d.slice(1);
 const n=d.length,s=k=>k+" digit"+(k===1?"":"s");
@@ -641,17 +1007,17 @@ if(n<10)return no(s(n)+"? That number ran out before the dial tone.","Add "+(10-
 if(n>10)return no(s(n)+"? Are you dialling the moon?","Remove "+(n-10)+" to get back to 10.");
 return/^[6-9]/.test(d)?null:no("A mobile number starting with "+d[0]+"? The network says no.","Indian mobile numbers start with 6, 7, 8 or 9.")},
 guests:v=>{if(!v)return no("No headcount? The cook is talented, not psychic.","Enter a number from 1 to 5.");
-if(!/^-?\d+(\.\d+)?$/.test(v))return no("That’s a lovely bit of text and a terrible number.","Type digits only, like 2.");
-const n=+v,t=v.length>6?v.slice(0,6)+"…":v;
-if(!Number.isInteger(n))return no("A fraction of a guest? The mess doesn’t serve halves of people.","Use a whole number from 1 to 5.");
+if(!/^-?\d+(\.\d+)?$/.test(v))return no("That\u2019s a lovely bit of text and a terrible number.","Type digits only, like 2.");
+const n=+v,t=v.length>6?v.slice(0,6)+"\u2026":v;
+if(!Number.isInteger(n))return no("A fraction of a guest? The mess doesn\u2019t serve halves of people.","Use a whole number from 1 to 5.");
 if(n<1)return no("A pass for "+t+" guests is just a very quiet lunch.","Book at least 1.");
-return n>5?no(t+" guests? That’s not a visit, that’s a wedding.","One pass covers up to 5."):null},
+return n>5?no(t+" guests? That\u2019s not a visit, that\u2019s a wedding.","One pass covers up to 5."):null},
 date:(v,el)=>el.validity.badInput?no("Half a date is just a cliffhanger.","Fill in the day, month and year, using a real date.")
 :!v?no("No date? The dal can wait, but not forever.","Pick a day from today onwards.")
 :v<isoDay(0)?no("That date has already been eaten.","Pick today or a later day.")
-:v>isoDay(30)?no("Booking that far ahead? That menu hasn’t even been imagined yet.","Choose a date within the next 30 days."):null,
-reason:v=>!v?no("A blank reason? Mystery visits make the warden nervous.","Say why they’re coming, like “Cousin visiting for lunch”.")
-:v.length<10?no("That reason ran out of breath on word one.","Write at least 10 characters, like “Cousin visiting for lunch”.")
+:v>isoDay(30)?no("Booking that far ahead? That menu hasn\u2019t even been imagined yet.","Choose a date within the next 30 days."):null,
+reason:v=>!v?no("A blank reason? Mystery visits make the warden nervous.","Say why they\u2019re coming, like \u201cCousin visiting for lunch\u201d.")
+:v.length<10?no("That reason ran out of breath on word one.","Write at least 10 characters, like \u201cCousin visiting for lunch\u201d.")
 :v.length>120?no("I asked for a reason, not a season finale.","Cut "+(v.length-120)+" character"+(v.length===121?"":"s")+" to fit in 120."):null};
 const RF=Object.keys(RULES),rin=k=>$("rf-"+k),rule=k=>RULES[k](rin(k).value.trim(),rin(k));
 const PRAISE=["that is a properly filled form. Every box is right, and the kitchen can plan for it. Thank you!","lovely work: clear details, a sensible date and a reason that makes sense. Your pass is ready.","no notes at all. You took care over that, and it shows. Enjoy the meal together!"];
@@ -663,7 +1029,7 @@ function tally(){const n=Object.keys(ERR).length;RB=n>0;$("rfsum").textContent=n
 function check(k){const e=rule(k);if(e)ERR[k]=e;else delete ERR[k];seen[k]=true;paint(k)}
 function judge(k){clearTimeout(tms[k]);const old=ERR[k];check(k);const n=tally(),e=ERR[k];
 if(e){if(!old||old.r!==e.r||old.f!==e.f)deliver(k)}
-else if(old){mood(n?"smug":"happy");bubble(n?"One fixed. "+n+" still giving me material.":"All fixed. I’m out of material. Press “Get guest pass”.",5000)}}
+else if(old){mood(n?"smug":"happy");bubble(n?"One fixed. "+n+" still giving me material.":"All fixed. I\u2019m out of material. Press \u201cGet guest pass\u201d.",5000)}}
 function wipe(){RF.forEach(k=>{clearTimeout(tms[k]);rin(k).value=""});ERR={};seen={};dirty={};RF.forEach(paint);tally()}
 RF.forEach(k=>{const el=rin(k);
 el.addEventListener("input",()=>{dirty[k]=true;$("rfpass").hidden=true;clearTimeout(tms[k]);if(!seen[k])return;if(ERR[k]&&!rule(k))judge(k);else tms[k]=setTimeout(()=>judge(k),700)});
@@ -672,11 +1038,11 @@ el.addEventListener("focus",()=>{if(ERR[k])deliver(k)})});
 /* keep focus where it is on press, so a new error message cannot move the button out from under the pointer */
 ["rfgo","rfclr"].forEach(i=>$(i).addEventListener("mousedown",e=>e.preventDefault()));
 $("rf").addEventListener("submit",e=>{e.preventDefault();RF.forEach(k=>{clearTimeout(tms[k]);check(k)});$("rfpass").hidden=true;
-if(tally()){const k=RF.find(k=>ERR[k]),el=rin(k);el.focus({preventScroll:true});el.scrollIntoView({block:"center",behavior:rmo()?"auto":"smooth"});deliver(k);return}
+if(tally()){const k=RF.find(k=>ERR[k]),el=rin(k);el.focus({preventScroll:true});el.scrollIntoView({block:"center",behavior:rmo()?"auto":"smooth"});sfx("buzz");deliver(k);return}
 const v={};RF.forEach(k=>v[k]=rin(k).value.trim());const g=+v.guests;
 $("rfpass").innerHTML='<h2>Guest pass ready</h2><p><b>'+esc(v.name)+"</b> · "+g+(g===1?" guest":" guests")+" · "+esc(new Date(v.date+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"}))+"</p><p>"+esc(v.reason)+'</p><p class="mut">This is a preview on your screen. It has not been sent to the mess office.</p>';
-wipe();$("rfpass").hidden=false;if(document.activeElement)document.activeElement.blur();mood("happy");bubble("Honestly, "+pick(PRAISE),9000);$("rfpass").scrollIntoView({block:"nearest"})});
-$("rfclr").addEventListener("click",()=>{wipe();$("rfpass").hidden=true;mood("happy");bubble("Clean slate. I’ll behave. Probably.",4000)});
+wipe();$("rfpass").hidden=false;if(document.activeElement)document.activeElement.blur();sfx("win");mood("happy");bubble("Honestly, "+pick(PRAISE),9000);$("rfpass").scrollIntoView({block:"nearest"})});
+$("rfclr").addEventListener("click",()=>{wipe();$("rfpass").hidden=true;mood("happy");bubble("Clean slate. I\u2019ll behave. Probably.",4000)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act=tab]");if(!b||TR)return;
 if(b.dataset.v==="roast"){const k=RF.find(k=>ERR[k]);if(k)deliver(k);else{mood("happy");bubble("Guest pass desk. Fill it in right, or give me material.",5000)}}
 else{if(cur==="smug")mood("happy");if(bub.textContent===rline)bub.classList.remove("v")}});
