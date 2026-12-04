@@ -219,6 +219,18 @@ html.hx{overflow:hidden}
 .gl{margin:6px 0 0;font:800 1.3rem "Baloo 2",sans-serif;color:var(--r);min-height:1.4em}
 #gb:disabled,#ga:disabled{opacity:.55;cursor:not-allowed}
 
+/* ---------- Drop 8: Roast My Form ---------- */
+.fg{display:grid;gap:12px;margin-top:12px}@media(min-width:680px){.fg{grid-template-columns:1fr 1fr}.fg .wide{grid-column:1/-1}}
+.fg label{font-weight:700;font-size:.92rem}
+body .card input[aria-invalid=true]{border:2px solid var(--r)}
+.fe{margin:5px 0 0;font-size:.85rem;line-height:1.4;border-left:3px solid var(--r);padding-left:8px}.fe b{display:block}
+.rfs{min-height:1.5em;margin:10px 0 0;font-weight:700;color:var(--r)}
+.pass{border:2px dashed var(--g)}.pass p{margin:4px 0;overflow-wrap:anywhere}
+[data-m=smug] .smg{opacity:1}
+[data-m=smug] .pup{transform:translate(-3.6px,1.8px)}
+[data-m=smug] .bx{rotate:-7deg}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(3,1fr)}}
+
 
 </style>
 </head>
@@ -229,7 +241,7 @@ html.hx{overflow:hidden}
 <header class="top"><div><h1>Hostel Mess Board</h1><div class="mut" id="dateline"></div><span class="badge" id="eotm" hidden>Employee of the Month, QuickBite</span></div><button class="ghost" id="theme"></button></header>
 <div class="tmx" role="group" aria-label="Time machine"><b>Time machine</b><button data-act="era" data-v="1999" aria-pressed="false">1999</button><button data-act="era" data-v="2010" aria-pressed="false">2010</button><button data-act="era" data-v="2077" aria-pressed="false">2077</button><button data-act="era" data-v="now" aria-pressed="true">Now</button></div>
 <div class="serving" id="serving" role="status"></div>
-<nav class="tabs" aria-label="Sections"><button data-act="tab" data-v="menu" class="on">Menu</button><button data-act="tab" data-v="campus">Campus</button><button data-act="tab" data-v="stats">Stats</button><button data-act="tab" data-v="feedback">Feedback</button><button data-act="tab" data-v="game">Interview</button></nav>
+<nav class="tabs" aria-label="Sections"><button data-act="tab" data-v="menu" class="on">Menu</button><button data-act="tab" data-v="campus">Campus</button><button data-act="tab" data-v="stats">Stats</button><button data-act="tab" data-v="feedback">Feedback</button><button data-act="tab" data-v="game">Interview</button><button data-act="tab" data-v="roast">Guest Pass</button></nav>
 <main>
 <section id="tab-menu">
 <h2 id="daytitle"></h2>
@@ -264,6 +276,18 @@ html.hx{overflow:hidden}
 <div class="ops" id="ops"></div></div>
 <div id="g-end" hidden><div class="gh"><div id="rv1"></div><div><h2 id="et"></h2><p id="es"></p><button class="btn" data-act="gstart">Rematch</button></div></div></div>
 </div></section>
+<section id="tab-roast" hidden>
+<div class="card"><h2>Guest Meal Pass</h2><p class="mut">Bringing someone to the mess? Fill this in. Tiffin Tom roasts every mistake and tells you how to fix it.</p>
+<form id="rf" novalidate autocomplete="off"><div class="fg">
+<div><label for="rf-name">Guest name</label><input id="rf-name" placeholder="Asha Rao" aria-describedby="rf-name-e"><p class="fe" id="rf-name-e" hidden></p></div>
+<div><label for="rf-email">Your email</label><input id="rf-email" type="email" inputmode="email" placeholder="name@example.com" aria-describedby="rf-email-e"><p class="fe" id="rf-email-e" hidden></p></div>
+<div><label for="rf-phone">Your mobile number</label><input id="rf-phone" type="tel" placeholder="98765 43210" aria-describedby="rf-phone-e"><p class="fe" id="rf-phone-e" hidden></p></div>
+<div><label for="rf-guests">Number of guests (1 to 5)</label><input id="rf-guests" inputmode="numeric" placeholder="2" aria-describedby="rf-guests-e"><p class="fe" id="rf-guests-e" hidden></p></div>
+<div><label for="rf-date">Visit date (today to 30 days ahead)</label><input id="rf-date" type="date" aria-describedby="rf-date-e"><p class="fe" id="rf-date-e" hidden></p></div>
+<div class="wide"><label for="rf-reason">Reason for the visit (10 to 120 characters)</label><input id="rf-reason" placeholder="Cousin visiting for lunch" aria-describedby="rf-reason-e"><p class="fe" id="rf-reason-e" hidden></p></div>
+</div><p class="rfs" id="rfsum" role="status"></p>
+<div class="row"><button class="btn" type="submit" id="rfgo">Get guest pass</button><button class="ghost" type="button" id="rfclr">Clear</button></div></form></div>
+<div class="card pass" id="rfpass" hidden></div></section>
 </main>
 <div class="e99">You are visitor <span class="odo">#000042</span><br><small>Sign my guestbook! Email me! Best viewed at 800x600.</small></div>
 </div>
@@ -285,6 +309,9 @@ html.hx{overflow:hidden}
 </svg><svg class="ly" style="--z:38px" viewBox="0 0 120 150"><path class="ex drool" d="M70 94q-3 7 0 10q3-3 0-10z" fill="#7cc4ec"/><path class="ex sweat" d="M101 48q-5 8 0 11q5-3 0-11z" fill="#5bb6e8"/>
 <path class="ex heart" d="M100 24C92 18 95 10 100 15C105 10 108 18 100 24Z" fill="#e0405a"/><text class="ex zz" x="96" y="24" font-size="16" font-weight="800" fill="#5b6a70">z z</text>
 <g class="ex steam" fill="none" stroke="#d4402a" stroke-width="3" stroke-linecap="round"><path d="M92 22q-4-5 0-9M100 22q-4-5 0-9"/></g>
+</svg><svg class="ly" style="--z:23px" viewBox="0 0 120 150"><path class="ex smg" d="M32.5 66.4H51.5M68.5 66.4H87.5" fill="none" stroke="#2b3a41" stroke-width="2.6" stroke-linecap="round"/><path class="ex smg" d="M77.5 75q5 2 2.5 8.5" fill="none" stroke="#1b2a25" stroke-width="2.4" stroke-linecap="round"/>
+</svg><svg class="ly" style="--z:34px" viewBox="0 0 120 150"><g class="ex smg"><path d="M28 30L13 36M92 30L107 36M54 31q6-5 12 0" fill="none" stroke="#1b2a25" stroke-width="3" stroke-linecap="round"/><path d="M27 27h28q0 14-14 14t-14-14zM65 27h28q0 14-14 14t-14-14z" fill="#1b2a25" stroke="#f4b22e" stroke-width="2" stroke-linejoin="round"/><path d="M33 31l7-1M71 31l7-1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+</svg><svg class="ly" style="--z:44px" viewBox="0 0 120 150"><path class="ex smg" d="M104 6q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10z" fill="#f4b22e" stroke="#8a5a00" stroke-width="1.2"/>
 </svg></div></div><span class="nm">Tiffin Tom</span><span class="lab" id="lab">Happy</span></div>
 </div>
 
@@ -328,7 +355,7 @@ annoyed:{click:["Clicking won’t make the dal any thicker.","Quit poking button
 missed:{click:["So glad you’re back and clicking around!","Good to see you in action again!"],type:["Tell me all about your day, and today’s food!","I missed your food opinions!"],hover:["Aw, checking in on me first? You’re the best!","So happy you’re back!"],img:["Look what you missed while you were away!","Pretty plates, and you’re here to see them."],bottom:["Exploring the whole page already? Welcome back!","So happy you made it to the bottom."],copy:["Taking the menu to other tabs? Love it!","Glad you returned for the good stuff!"],dbl:["Double clicks of joy. Welcome back!","I missed that enthusiasm!"],resize:["Making yourself comfortable again?","Welcome back! Any window size suits you."]}};
 const SP={hi:["Five-star energy! The cook is blushing.","That dish just made someone’s week."],lo:["Ouch. I felt that in my hinges.","Noted. The kitchen should hear about this."],mid:["Fair enough. Honest ratings help most."],lots:["That much left over? The bins are crying.","Lots of waste. Let’s trim tomorrow’s portion."],none:["Clean plates! Proud of you."],skip:["Skipping saves food. Smart.","Not eating? One less plate wasted."],sub:["Report saved. Thanks for helping the mess improve!"],cmp:["Complaint logged. Specific details get fixed faster."],
 bored:["Hello? Did the mess food put you to sleep?","Oh sure, leave me here like leftover upma.","Fifteen seconds of silence. Thrilling company."],missed:["You came back! I kept your seat warm.","Missed you! Ready to rate some food?"],chase:["Too slow! Faster than the warden, huh?","Missed again. Try using a spoon.","Almost! Do you chase extra curd like this too?"]};
-const svg=$("an"),bx=$("bx"),tom=$("tom"),bub=$("bub");let cur="happy",last="",lastT=0,ft,mt,it,wasHidden=false,dodge=0,TR=false,BG=false;const PLS=new Set();
+const svg=$("an"),bx=$("bx"),tom=$("tom"),bub=$("bub");let cur="happy",last="",lastT=0,ft,mt,it,wasHidden=false,dodge=0,TR=false,BG=false,RB=false;const PLS=new Set();
 const pick=a=>{const c=a.filter(x=>x!==last);const p=c.length?c:a;return p[Math.floor(Math.random()*p.length)]};
 let qt;function say(line,force){if(!line||line===last)return;if(TR&&!PLS.has(line))return;const n=Date.now(),w=2000-(n-lastT);if(w>0){if(force){clearTimeout(qt);qt=setTimeout(()=>say(line,1),w)}return}lastT=n;last=line;bub.textContent=line;bub.classList.add("v");clearTimeout(ft);ft=setTimeout(()=>bub.classList.remove("v"),3000)}
 Object.assign(L,{loving:{click:["Aww, you’re spoiling me!","Best day ever on the mess board!"],type:["Your words are my favourite dish.","Keep going, I’m all heart-eyes!"],hover:["Hearts everywhere. Hello, friend!","You make my steel go warm."]},
@@ -348,9 +375,9 @@ $("rv0").innerHTML=rivalSVG(rk.rv0);if(!$("g-play").hidden||G)$("rv").innerHTML=
 try{localStorage.setItem(EK,n)}catch(e){}
 if(!quiet){mood("shocked",1400);svg.classList.add("spin");if(n!=="now")say(pick(LE[n].sw),1);else say("Back to now! Normal service resumed.",1)}}
 window.setEra=setEra;
-function ev(k){if(BG)return;if(TR){say(k==="hover"?pick(WHISP):pick(PLEA));return}if(tab==="game")return;const base=(L[cur]&&L[cur][k])||(L[FB[cur]]&&L[FB[cur]][k]),el=era!=="now"&&LE[era][k];let p=base;if(el)p=(cur==="bored"||cur==="annoyed"||cur==="missed")?(base||[]).concat(el):el;if(p&&p.length)say(pick(p))}
+function ev(k){if(BG)return;if(TR){say(k==="hover"?pick(WHISP):pick(PLEA));return}if(tab==="game"||tab==="roast")return;const base=(L[cur]&&L[cur][k])||(L[FB[cur]]&&L[FB[cur]][k]),el=era!=="now"&&LE[era][k];let p=base;if(el)p=(cur==="bored"||cur==="annoyed"||cur==="missed")?(base||[]).concat(el):el;if(p&&p.length)say(pick(p))}
 window.setMood=(n,ms)=>{n=String(n).toLowerCase();if(n.indexOf("missed")===0)n="missed";if(MO[n])mood(n,ms)};
-function mood(k,back){if(TR&&k!=="scared")return;clearTimeout(mt);cur=k;const o=MO[k];tom.dataset.m=k;svg.style.setProperty("--lid",o.lid);
+function mood(k,back){if(TR&&k!=="scared")return;if(RB&&tab==="roast"&&(k==="happy"||k==="missed"||k==="bored"))k="smug";clearTimeout(mt);cur=k;const o=MO[k];tom.dataset.m=k;svg.style.setProperty("--lid",o.lid);
 $("bl").style.transform="rotate("+o.b[0]+"deg) translateY("+o.b[1]+"px)";$("br").style.transform="rotate("+o.b[2]+"deg) translateY("+o.b[3]+"px)";
 $("mouth").setAttribute("d",o.m);$("mouth").setAttribute("fill",o.f);$("ck1").style.opacity=$("ck2").style.opacity=o.ck;$("lab").textContent=o.l;
 svg.classList.remove("bounce","shake","spin","wig");void svg.getBoundingClientRect();svg.classList.add(o.a);if(back)mt=setTimeout(()=>mood("happy"),back)}
@@ -361,7 +388,7 @@ mood("hungry",5000);svg.classList.add("spin");say("Ta-da! Next up is "+n+": "+ME
 let raf;addEventListener("mousemove",e=>{activity();if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=svg.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(3,d/40)/d;if(!matchMedia("(prefers-reduced-motion:reduce)").matches){bx.style.setProperty("--ry",(-10+Math.max(-30,Math.min(30,dx/14)))+"deg");bx.style.setProperty("--rx",Math.max(-22,Math.min(22,-dy/14))+"deg")}
 svg.querySelectorAll(".pup").forEach(p=>p.setAttribute("transform","translate("+dx*k+" "+dy*k+")"))})},{passive:true});
 ["keydown","scroll","touchstart"].forEach(t=>addEventListener(t,activity,{passive:true}));
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){wasHidden=true;clearTimeout(it)}else if(wasHidden){wasHidden=false;mood("missed",5000);say(pick(SP.missed),1);activity()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){wasHidden=true;clearTimeout(it)}else if(wasHidden){wasHidden=false;mood("missed",5000);if(!(RB&&tab==="roast"))say(pick(SP.missed),1);activity()}});
 $("fig").addEventListener("mouseenter",()=>ev("hover"));
 document.addEventListener("copy",()=>ev("copy"));
 document.addEventListener("dblclick",()=>ev("dbl"));addEventListener("resize",()=>ev("resize"));
@@ -400,7 +427,7 @@ $("tab-stats").innerHTML='<div class="tiles"><div class="tile"><b>'+nr+'</b>rati
 
 /* ---------- Actions ---------- */
 document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(b)ev("click");const x=e.target.closest("[data-act]");if(!x)return;const a=x.dataset.act,v=x.dataset.v,m=x.dataset.m;
-if(a==="tab"){tab=v;if(tab!=="game"&&G)setMood("happy");seat(tab==="game"&&!!G);if(tab==="game"&&G)tmood();["menu","campus","stats","feedback","game"].forEach(k=>{$("tab-"+k).hidden=k!==tab});document.querySelectorAll(".tabs button").forEach(t=>t.classList.toggle("on",t.dataset.v===tab));if(tab==="stats")renderStats()}
+if(a==="tab"){tab=v;if(tab!=="game"&&G)setMood("happy");seat(tab==="game"&&!!G);if(tab==="game"&&G)tmood();["menu","campus","stats","feedback","game","roast"].forEach(k=>{$("tab-"+k).hidden=k!==tab});document.querySelectorAll(".tabs button").forEach(t=>t.classList.toggle("on",t.dataset.v===tab));if(tab==="stats")renderStats()}
 else if(a==="day"){day=v;renderMenu()}
 else if(a==="rate"){const dish=MENU[day][m][+x.dataset.i];if(rt(day,m,dish))return;((S.r[day]=S.r[day]||{})[m]=S.r[day][m]||{})[dish]=+v;save();renderMenu();
 if(+v>=4){mood("loving",3500);say(pick(SP.hi),1)}else if(+v<=2){mood("yuck",3500);say(pick(SP.lo),1)}else{mood("happy");say(pick(SP.mid),1)}}
@@ -415,7 +442,7 @@ $("note").addEventListener("input",e=>{S.n[day]=e.target.value;save()});
 /* ---------- Submit (dodges 3 times on mouse, never blocks keyboard or touch) ---------- */
 const sb=$("submit");let cx=0,cy=0,st;
 let dt=0;const gap=(e,r)=>Math.hypot(Math.max(r.left-e.clientX,0,e.clientX-r.right),Math.max(r.top-e.clientY,0,e.clientY-r.bottom));
-addEventListener("mousemove",e=>{if(dodge>3||Date.now()-dt<700||!matchMedia("(hover:hover)").matches)return;const r=sb.getBoundingClientRect();if(gap(e,r)>80)return;dt=Date.now();dodge++;
+addEventListener("mousemove",e=>{if(dodge>3||!sb.offsetParent||Date.now()-dt<700||!matchMedia("(hover:hover)").matches)return;const r=sb.getBoundingClientRect();if(gap(e,r)>80)return;dt=Date.now();dodge++;
 if(dodge<=3){let nx,ny,k=0;do{nx=Math.max(cx+8-r.left,Math.min(cx+innerWidth-8-r.right,cx+(Math.random()-.5)*340));ny=Math.max(-70,Math.min(70,cy+(Math.random()-.5)*140));k++}while(k<12&&gap(e,{left:r.left+nx-cx,right:r.right+nx-cx,top:r.top+ny-cy,bottom:r.bottom+ny-cy})<110);
 cx=nx;cy=ny;sb.style.transform="translate("+cx+"px,"+cy+"px)";mood("shocked",1500);say(SP.chase[dodge-1],1);if(dodge===3)setTimeout(()=>mood("annoyed",8000),1600)}
 else{sb.style.transform="none";cx=cy=0;say("Fine. You win.",1)}},{passive:true});
@@ -532,7 +559,7 @@ function breakFrames(t,el){const r=el.getBoundingClientRect(),dy=Math.max(200,in
 if(t==="tilt")return[{transform:"none",transformOrigin:"0 0"},{transform:"rotate(-2deg)",transformOrigin:"0 0"},{transform:"rotate(-1deg)",transformOrigin:"0 0"},{transform:"rotate(-8deg) translateY(10px)",transformOrigin:"0 0"}];
 if(t==="fall")return[{transform:"none",opacity:1},{transform:"translate(-4px,2px) rotate(-2deg)",opacity:1,offset:.18},{transform:"translate(4px,-2px) rotate(2deg)",opacity:1,offset:.32},{transform:"translate("+sx*40+"px,"+dy+"px) rotate("+sx*35+"deg)",opacity:.95,easing:"cubic-bezier(.5,0,1,.6)"}];
 return[{transform:"none"},{transform:"translate(-7px,2px) rotate(-1deg)"},{transform:"translate(7px,-2px) rotate(1deg)"},{transform:"translate(-5px,3px) rotate(-1.5deg)"},{transform:"translate(5px,0) rotate(1deg)"},{transform:"translate(0,4px) rotate(-3deg)"}]}
-function startTakeover(){if(tkDone||TR)return;if(BG){setTimeout(startTakeover,2000);return}if(G&&tab==="game"){setTimeout(startTakeover,8000);return}
+function startTakeover(){if(tkDone||TR)return;if(BG){setTimeout(startTakeover,2000);return}if((G&&tab==="game")||(RB&&tab==="roast")){setTimeout(startTakeover,8000);return}
 tkDone=true;TR=true;lkc=0;kbuf="";scrollTo(0,0);document.documentElement.classList.add("hx");TK={list:[],crk:[],busy:false};
 const T=[["h1","shake"],["#serving","crack"],[".tmx","fall"],[".tabs","tilt"],["#dateline","fall"],["#daytitle","shake"],["#days","tilt"],["#meals .meal:nth-child(1)","crack"],["#meals .meal:nth-child(2)","fall"],["#tab-campus .card:nth-child(1)","tilt"],["#tab-feedback #fbsum","shake"],["#tab-stats .card","tilt"]];
 const els=T.map(x=>[document.querySelector(x[0]),x[1]]).filter(x=>x[0]&&x[0].offsetParent!==null&&x[0].getBoundingClientRect().top<innerHeight);
@@ -593,6 +620,66 @@ bw++;$("ga").value="";
 if(bw>=3){bUntil=Date.now()+15000;$("ga").disabled=$("gb").disabled=true;$("gm").textContent="Three strikes! Security is taking 15 seconds off from you.";lastT=0;mood("annoyed",15000);say("Three strikes! Out you go for 15 seconds.",1);bTick();bIv=setInterval(bTick,250)}
 else{const l=pick(BWRONG);$("gm").textContent=l+" ("+(3-bw)+" attempt"+(3-bw===1?"":"s")+" left)";mood("annoyed",1500);say(l,1);$("ga").focus()}});
 lastT=0;mood("happy");say("Halt! Nobody enters the mess without answering my riddle.",1);setTimeout(()=>$("ga").focus(),60)})();
+/* ---------- Drop 8: Roast My Form ---------- */
+Object.assign(MO,{smug:{l:"Smug",b:[10,2,-16,-7],lid:.46,m:"M49 87Q62 92 75 79",f:"none",ck:.5,a:"wig"}});
+const isoDay=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const no=(r,f)=>({r,f});
+/* Each field lists its rules in order; the first one that fails wins. Roast the input, never the person. */
+const RULES={
+name:v=>!v?no("An empty name box? Even the leftover idli gets a label.","Type your guest’s name, like Asha Rao.")
+:/[^\p{L}\p{M}‌‍ .'’-]/u.test(v)?no("Digits or symbols in a name box? This isn’t a Wi-Fi password.","Use letters only. Spaces, dots, hyphens and apostrophes are fine.")
+:(v.match(/[\p{L}\p{M}]/gu)||[]).length<2?no("That entry stopped before it started.","Enter at least 2 letters.")
+:v.length>60?no("This box has turned into a scroll.","Shorten it to 60 characters or fewer. Initials are welcome."):null,
+email:v=>!v?no("A blank email. Shall I send your pass by pigeon?","Type an address like name@example.com.")
+:/\s/.test(v)?no("Spaces in an email? It’s an address, not a poem.","Remove the spaces, like name@example.com.")
+:!/^[^@]+@[^@.]+(\.[^@.]+)+$/.test(v)?no("That’s not an email, that’s a cry for help.","Try name@example.com."):null,
+phone:v=>{if(!v)return no("No number? I’d shout across campus, but I only have a lid.","Enter a 10-digit mobile number, like 98765 43210.");
+if(!/^\+?[\d\s()-]+$/.test(v))return no("Letters or odd symbols in a phone number? My keypad just fainted.","Use digits only, like 98765 43210.");
+let d=v.replace(/\D/g,"");if(v[0]==="+"){if(d.slice(0,2)!=="91")return no("My little dialler only knows one country code.","Use +91 or leave the code out, then 10 digits.");d=d.slice(2)}else if(d.length===12&&d.slice(0,2)==="91")d=d.slice(2);else if(d.length===11&&d[0]==="0")d=d.slice(1);
+const n=d.length,s=k=>k+" digit"+(k===1?"":"s");
+if(n<10)return no(s(n)+"? That number ran out before the dial tone.","Add "+(10-n)+" more to make 10.");
+if(n>10)return no(s(n)+"? Are you dialling the moon?","Remove "+(n-10)+" to get back to 10.");
+return/^[6-9]/.test(d)?null:no("A mobile number starting with "+d[0]+"? The network says no.","Indian mobile numbers start with 6, 7, 8 or 9.")},
+guests:v=>{if(!v)return no("No headcount? The cook is talented, not psychic.","Enter a number from 1 to 5.");
+if(!/^-?\d+(\.\d+)?$/.test(v))return no("That’s a lovely bit of text and a terrible number.","Type digits only, like 2.");
+const n=+v,t=v.length>6?v.slice(0,6)+"…":v;
+if(!Number.isInteger(n))return no("A fraction of a guest? The mess doesn’t serve halves of people.","Use a whole number from 1 to 5.");
+if(n<1)return no("A pass for "+t+" guests is just a very quiet lunch.","Book at least 1.");
+return n>5?no(t+" guests? That’s not a visit, that’s a wedding.","One pass covers up to 5."):null},
+date:(v,el)=>el.validity.badInput?no("Half a date is just a cliffhanger.","Fill in the day, month and year, using a real date.")
+:!v?no("No date? The dal can wait, but not forever.","Pick a day from today onwards.")
+:v<isoDay(0)?no("That date has already been eaten.","Pick today or a later day.")
+:v>isoDay(30)?no("Booking that far ahead? That menu hasn’t even been imagined yet.","Choose a date within the next 30 days."):null,
+reason:v=>!v?no("A blank reason? Mystery visits make the warden nervous.","Say why they’re coming, like “Cousin visiting for lunch”.")
+:v.length<10?no("That reason ran out of breath on word one.","Write at least 10 characters, like “Cousin visiting for lunch”.")
+:v.length>120?no("I asked for a reason, not a season finale.","Cut "+(v.length-120)+" character"+(v.length===121?"":"s")+" to fit in 120."):null};
+const RF=Object.keys(RULES),rin=k=>$("rf-"+k),rule=k=>RULES[k](rin(k).value.trim(),rin(k));
+const PRAISE=["that is a properly filled form. Every box is right, and the kitchen can plan for it. Thank you!","lovely work: clear details, a sensible date and a reason that makes sense. Your pass is ready.","no notes at all. You took care over that, and it shows. Enjoy the meal together!"];
+let ERR={},seen={},dirty={},tms={},rline="";
+function bubble(line,ms){if(TR)return;clearTimeout(qt);clearTimeout(ft);last=rline=line;bub.textContent=line;bub.classList.add("v");ft=setTimeout(()=>bub.classList.remove("v"),ms||Math.min(12000,3500+line.length*55))}
+function deliver(k){mood("smug");bubble(ERR[k].r+" "+ERR[k].f)}
+function paint(k){const e=ERR[k],p=$("rf-"+k+"-e");rin(k).setAttribute("aria-invalid",String(!!e));p.hidden=!e;p.innerHTML=e?esc(e.r)+"<b>"+esc(e.f)+"</b>":""}
+function tally(){const n=Object.keys(ERR).length;RB=n>0;$("rfsum").textContent=n?n+(n===1?" field needs":" fields need")+" fixing.":"";return n}
+function check(k){const e=rule(k);if(e)ERR[k]=e;else delete ERR[k];seen[k]=true;paint(k)}
+function judge(k){clearTimeout(tms[k]);const old=ERR[k];check(k);const n=tally(),e=ERR[k];
+if(e){if(!old||old.r!==e.r||old.f!==e.f)deliver(k)}
+else if(old){mood(n?"smug":"happy");bubble(n?"One fixed. "+n+" still giving me material.":"All fixed. I’m out of material. Press “Get guest pass”.",5000)}}
+function wipe(){RF.forEach(k=>{clearTimeout(tms[k]);rin(k).value=""});ERR={};seen={};dirty={};RF.forEach(paint);tally()}
+RF.forEach(k=>{const el=rin(k);
+el.addEventListener("input",()=>{dirty[k]=true;$("rfpass").hidden=true;clearTimeout(tms[k]);if(!seen[k])return;if(ERR[k]&&!rule(k))judge(k);else tms[k]=setTimeout(()=>judge(k),700)});
+el.addEventListener("blur",()=>{if(dirty[k]||seen[k]||el.validity.badInput)judge(k)});
+el.addEventListener("focus",()=>{if(ERR[k])deliver(k)})});
+/* keep focus where it is on press, so a new error message cannot move the button out from under the pointer */
+["rfgo","rfclr"].forEach(i=>$(i).addEventListener("mousedown",e=>e.preventDefault()));
+$("rf").addEventListener("submit",e=>{e.preventDefault();RF.forEach(k=>{clearTimeout(tms[k]);check(k)});$("rfpass").hidden=true;
+if(tally()){const k=RF.find(k=>ERR[k]),el=rin(k);el.focus({preventScroll:true});el.scrollIntoView({block:"center",behavior:rmo()?"auto":"smooth"});deliver(k);return}
+const v={};RF.forEach(k=>v[k]=rin(k).value.trim());const g=+v.guests;
+$("rfpass").innerHTML='<h2>Guest pass ready</h2><p><b>'+esc(v.name)+"</b> · "+g+(g===1?" guest":" guests")+" · "+esc(new Date(v.date+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"}))+"</p><p>"+esc(v.reason)+'</p><p class="mut">This is a preview on your screen. It has not been sent to the mess office.</p>';
+wipe();$("rfpass").hidden=false;if(document.activeElement)document.activeElement.blur();mood("happy");bubble("Honestly, "+pick(PRAISE),9000);$("rfpass").scrollIntoView({block:"nearest"})});
+$("rfclr").addEventListener("click",()=>{wipe();$("rfpass").hidden=true;mood("happy");bubble("Clean slate. I’ll behave. Probably.",4000)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act=tab]");if(!b||TR)return;
+if(b.dataset.v==="roast"){const k=RF.find(k=>ERR[k]);if(k)deliver(k);else{mood("happy");bubble("Guest pass desk. Fill it in right, or give me material.",5000)}}
+else{if(cur==="smug")mood("happy");if(bub.textContent===rline)bub.classList.remove("v")}});
 </script>
 </body>
 </html>
