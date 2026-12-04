@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hostel Mess Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ef;--card:#fff;--ink:#1b2a25;--mut:#5a6b64;--line:#d5dfd9;--g:#1f6b4f;--gt:#fff;--y:#f4b22e;--r:#d4402a;--soft:#e1eae4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1916;--card:#17241f;--ink:#e8f0ec;--mut:#9bb0a7;--line:#2a3b34;--g:#4cc38f;--gt:#08231a;--r:#ff7a63;--soft:#1f3029}}
+:root[data-theme="dark"]{--bg:#0f1916;--card:#17241f;--ink:#e8f0ec;--mut:#9bb0a7;--line:#2a3b34;--g:#4cc38f;--gt:#08231a;--r:#ff7a63;--soft:#1f3029}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "DM Sans",system-ui,sans-serif}
+button,select,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 170px}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:2rem;font-weight:800}h2{font-size:1.3rem;margin-bottom:8px}h3{font-size:1.2rem;text-transform:capitalize}
+.mut{color:var(--mut);font-size:.88rem}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.ghost{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.85rem}
+.serving{background:var(--g);color:var(--gt);border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.serving strong{display:block;font:800 1.7rem/1 "Baloo 2",sans-serif;text-transform:capitalize}.serving small{opacity:.85}.serving .r{text-align:right;font-size:.9rem}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font-weight:700;color:var(--mut)}
+.tabs .on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.day{flex:0 0 auto;min-width:58px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;position:relative}
+.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.td{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--y)}
+.legend{display:flex;gap:14px;align-items:center;margin:4px 0 12px}
+.meals{display:grid;gap:12px}@media(min-width:680px){.meals,.two{grid-template-columns:1fr 1fr}}
+.meal{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--mc);border-radius:18px;padding:14px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.dl{list-style:none;margin:0;padding:0}
+.dish{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
+.vd{display:inline-grid;place-items:center;width:14px;height:14px;border:2px solid #2e9e5b;border-radius:3px;margin-right:8px;vertical-align:-2px}
+.vd::after{content:"";width:6px;height:6px;border-radius:50%;background:#2e9e5b}.vd.nv{border-color:#c0392b}.vd.nv::after{background:#c0392b}
+.stars{display:flex;align-items:center}
+.stars button{background:none;border:0;font-size:1.3rem;line-height:1;color:var(--line);min-width:30px;min-height:32px;padding:0}
+.stars button.f{color:var(--y)}.stars button:disabled{cursor:default}
+.stars:not(.done):hover button{color:var(--y)}.stars:not(.done) button:hover~button{color:var(--line)}
+.stars .mut{margin-left:4px}
+.mf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip,.seg button,.acts button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:.85rem}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:flex;align-items:center;gap:4px;font-size:.85rem;font-weight:700}
+.seg button{text-transform:capitalize;padding:5px 10px}.seg button.on{background:var(--g);color:var(--gt);border-color:var(--g)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card textarea,.card select,.card input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);margin-top:6px}
+.btn{background:var(--g);color:var(--gt);border:0;border-radius:12px;padding:10px 18px;font-weight:700;transition:transform .2s}
+.row{display:flex;gap:12px;align-items:center;margin-top:12px}
+.ok{font-weight:700;color:var(--g)}
+.nt{padding:8px 0;border-bottom:1px dashed var(--line)}.nt:last-child{border:0}
+.cm{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}.cm p{margin:2px 0 0}.cm.done p{text-decoration:line-through;color:var(--mut)}
+ul.pl{list-style:none;padding:0;margin:0}
+.acts{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+.ct{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);color:inherit;text-decoration:none}.ct b{color:var(--g);font-size:1.1rem}
+.two{display:grid;gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:.82rem;color:var(--mut)}.tile b{display:block;font:800 1.7rem/1.1 "Baloo 2",sans-serif;color:var(--ink)}
+.bar{display:grid;grid-template-columns:minmax(84px,1.2fr) 3fr 48px;gap:8px;align-items:center;padding:4px 0;font-size:.88rem}
+.track{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;display:flex}.track b{display:block;height:100%;background:var(--g)}
+.track .s{background:var(--y)}.track .l{background:var(--r)}
+.tom{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.fig{display:flex;flex-direction:column;align-items:center;pointer-events:auto;animation:bob 3.4s ease-in-out infinite;user-select:none}
+.bub{max-width:min(210px,52vw);background:var(--card);border:2px solid var(--ink);border-radius:14px 14px 4px 14px;padding:8px 11px;font-size:.85rem;line-height:1.35;margin-bottom:88px;opacity:0;transform:translateY(5px);transition:.3s}.bub.v{opacity:1;transform:none}
+.lab{font-size:.72rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin-top:2px}
+.brw{fill:none;stroke:#1b2a25;stroke-width:3.4;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transition:transform .25s}
+.lid{transform-box:fill-box;transform-origin:top;transform:scaleY(var(--lid,0));transition:transform .2s}.blink .lid{transform:scaleY(1)}
+.an{position:relative;perspective:560px;width:104px;height:130px}
+.bx{position:absolute;left:50%;top:-10px;margin-left:-60px;width:120px;height:150px;scale:.87;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,-10deg));transition:transform .15s}
+.ly{position:absolute;left:0;top:0;width:120px;height:150px;overflow:visible;transform:translateZ(var(--z))}
+.sd{position:absolute;display:block;background:linear-gradient(#e6ecee,#8d9aa0);border:2px solid #44525a}
+.sd.l,.sd.r{top:28px;height:114px;width:32px}.sd.l{left:-2px;transform:rotateY(-90deg)}.sd.r{left:90px;transform:rotateY(90deg)}
+.sd.t{left:14px;top:12px;width:92px;height:32px;border-radius:8px;transform:rotateX(90deg)}
+.sd.k{left:14px;top:28px;width:92px;height:114px;border-radius:12px;transform:translateZ(-16px)}
+.hrt{opacity:0}.pup{transition:transform .08s}.chk{fill:#fb7185;transition:opacity .3s}
+.ex{opacity:0;transition:opacity .3s}
+.nm{font:800 .95rem "Baloo 2",sans-serif;background:var(--ink);color:var(--bg);border-radius:99px;padding:0 12px;margin-top:2px}
+.mi{display:block;width:100%;height:70px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.gm{--q:#5b21b6;--ql:#a3e635}
+.qb{font-family:"Baloo 2",sans-serif;background:var(--q);color:var(--ql);border-radius:8px;padding:0 8px}
+.gh{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ml{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem}
+.mt{height:16px;background:var(--soft);border-radius:8px;overflow:hidden;margin:4px 0}.mt b{display:block;height:100%;width:100%;transition:width .4s}
+.cf{background:var(--g)}.pt{background:var(--q)}.tm .mt b{background:var(--y);transition:none}
+.hit{animation:shake .5s,flash .5s}@keyframes flash{50%{filter:brightness(1.8)}}
+.arena{display:flex;gap:12px;align-items:flex-start;margin:10px 0;flex-wrap:wrap}.spk{flex:1;min-width:200px}
+.qt{background:var(--q);color:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;min-height:66px;font-weight:700}
+.rl{margin-top:8px;color:var(--mut);font-style:italic;min-height:1.5em}
+.tm{display:flex;gap:8px;align-items:center}.tm .mt{flex:1}
+.ops{display:grid;gap:8px;margin-top:10px}
+.op{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px}.op:hover:not(:disabled){border-color:var(--q)}.op.su{border-color:var(--y)}.op:disabled{opacity:.55;cursor:default}
+.badge{display:inline-block;background:var(--y);color:#1b2a25;font-weight:800;font-size:.8rem;border-radius:99px;padding:2px 12px;margin-top:6px}
+.face{display:flex;justify-content:space-around;align-items:flex-end;gap:8px;padding-top:72px;margin-top:6px}
+.tom.in{position:relative;right:auto;bottom:auto;z-index:1}
+.tom.in .bub{position:absolute;right:0;bottom:100%;margin:0 0 4px;max-width:min(230px,70vw)}
+[data-m=loving] .hrt,[data-m=loving] .heart,[data-m=missed] .heart,[data-m=hungry] .drool,[data-m=bored] .zz,[data-m=annoyed] .steam,[data-m=shocked] .sweat,[data-m=yuck] .sweat,[data-m=nervous] .sweat,[data-m=panicking] .sweat{opacity:1}
+[data-m=loving] .pup{opacity:0}[data-m=yuck] .chk{fill:#8fbf6a}
+.bounce{animation:bounce .55s}.shake{animation:shake .5s}.spin .bx{animation:spin .9s}.wig{animation:wig .9s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes bounce{35%{transform:translateY(-14px) scale(1.06)}65%{transform:translateY(2px) scale(.97)}}
+@keyframes shake{20%{transform:translateX(-6px) rotate(-4deg)}45%{transform:translateX(6px) rotate(4deg)}70%{transform:translateX(-4px)}}
+@keyframes spin{to{transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,-10deg) + 360deg))}}
+@keyframes wig{30%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Time Machine ---------- */
+.tmx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:6px 10px}
+.tmx b{font-size:.85rem;margin-right:4px}
+.tmx button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;font-weight:700;font-size:.85rem}
+.tmx button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ban,.e99{display:none}
+@keyframes mq{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@keyframes holo{0%,100%{opacity:.9}45%{opacity:.78}50%{opacity:.95}}
+@keyframes scan{to{background-position:0 8px}}
+body[class*=era-] #theme{display:none}
+.an{position:relative}
+.an::after{content:none;position:absolute;inset:-4px;pointer-events:none}
+
+/* 1999 */
+body.era-1999{--bg:#c0c0c0;--card:#fff;--ink:#000;--mut:#333;--line:#808080;--g:#000080;--gt:#fff;--y:#ff9900;--r:#cc0000;--soft:#dcdcdc;font-family:"Comic Sans MS","Comic Sans","Chalkboard SE","Times New Roman",serif;background:#b8c4e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%23b8c4e0'/%3E%3Crect width='8' height='8' fill='%23a3b2d6'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23a3b2d6'/%3E%3C/svg%3E")}
+body.era-1999 :is(h1,h2,h3,.serving strong,.tile b,.nm,.qb){font-family:"Comic Sans MS","Comic Sans","Times New Roman",serif!important}
+body.era-1999 h1{color:#800000;text-shadow:2px 2px 0 #ff0}
+body.era-1999 :is(.card,.meal,.serving,.tabs,.tabs button,.day,.btn,.ghost,.chip,.op,.tile,.bub,.nm,.lab,.mt,.qt,.badge,.tmx,.tmx button,input,select,textarea,.acts button,.seg button,.mi,.track,.face,.td){border-radius:0!important}
+body.era-1999 :is(.btn,.ghost,.chip,.op,.tabs button,.day,.tmx button,.acts button,.seg button){border:2px outset #fff;box-shadow:none}
+body.era-1999 :is(.ghost,.chip:not(.on),.op,.tabs button:not(.on),.day:not(.on),.tmx button:not([aria-pressed=true]),.acts button,.seg button:not(.on)){background:#d4d0c8;color:#000}
+body.era-1999 :is(.card,.meal,.tile){border:2px ridge #fff}body.era-1999 .meal{border-top:6px solid var(--mc)}
+body.era-1999 .bub{background:#ffffe1;color:#000;border:2px solid #000}
+body.era-1999 .ban{display:block;overflow:hidden;white-space:nowrap;background:#000;color:#ff0;border-bottom:4px ridge #ff0;font:700 1rem/1.6 "Courier New",monospace}
+body.era-1999 .ban span{display:inline-block;animation:mq 18s linear infinite}
+body.era-1999 .e99{display:block;text-align:center;margin-top:18px;font-weight:700}
+.odo{display:inline-block;background:#000;color:#39ff14;font:700 1.1rem "Courier New",monospace;padding:1px 8px;border:2px inset #808080;letter-spacing:2px}
+body.era-1999 .an{image-rendering:pixelated;filter:url(#px) saturate(1.3) contrast(1.1)}
+body.era-1999 .gm{--q:#000080;--ql:#ffff00}
+body.era-1999 .pt{background:#c00000}body.era-1999 .cf{background:#008000}
+body.era-1999 .face{position:relative;border:4px ridge #fff;image-rendering:pixelated;background:linear-gradient(#6b4423 0 0) bottom/100% 18px no-repeat,linear-gradient(#000 0 0) 0 calc(100% - 18px)/100% 4px no-repeat,repeating-conic-gradient(#d8d8d8 0 25%,#b4b4b4 0 50%) 0 0/20px 20px}
+body.era-1999 .face::before{content:"";position:absolute;left:46%;top:8px;width:64px;height:44px;border:4px solid #000;background:linear-gradient(#000 0 0) 28px 0/4px 100% no-repeat,linear-gradient(#000 0 0) 0 18px/100% 4px no-repeat,#5aa0ff}
+body.era-1999 .face>*{position:relative}
+
+/* 2010 */
+body.era-2010{--bg:#e6eef7;--card:#fff;--ink:#14263a;--mut:#4a5d70;--line:#a9c0d8;--g:#1d5aa6;--gt:#fff;--y:#f39c12;--r:#c0392b;--soft:#d5e3f2;font-family:"Lucida Grande","Lucida Sans Unicode",Verdana,sans-serif;background:linear-gradient(#cfe3f7,#eef4fb 300px,#e6eef7) fixed}
+body.era-2010 :is(.card,.meal,.tile,.serving,.tmx,.tabs){box-shadow:0 4px 10px rgba(20,38,58,.28);border-radius:12px}
+body.era-2010 :is(.btn,.serving,.day.on,.chip.on,.tabs .on,.seg button.on,.tmx button[aria-pressed=true]){background:linear-gradient(#2f7ccf,#1c5eb0 50%,#144c92 51%,#1b5aa8);color:#fff;border:1px solid #0f3d78;text-shadow:0 -1px 0 rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.35)}
+body.era-2010 .serving{border-radius:12px}
+body.era-2010 :is(.ghost,.chip:not(.on),.op,.tabs button:not(.on),.day:not(.on),.tmx button:not([aria-pressed=true]),.acts button,.seg button:not(.on)){background:linear-gradient(#fff,#e3edf8 50%,#d3e1f1 51%,#e8f0f9);border:1px solid #8fb0d0;color:#14263a;box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.2)}
+body.era-2010 h1::after{content:"WEB 2.0";display:inline-block;vertical-align:middle;margin-left:10px;font:800 .7rem Verdana,sans-serif;color:#3b1d00;background:linear-gradient(#ffd27a,#ff9f1c);border:1px solid #b36200;border-radius:99px;padding:3px 10px;transform:rotate(-6deg);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+body.era-2010 #daytitle::after{content:"BETA";margin-left:8px;font:800 .65rem Verdana,sans-serif;color:#fff;background:#d9480f;border-radius:4px;padding:2px 6px;vertical-align:middle}
+body.era-2010 .tmx b::after{content:" ★ Web 2.0"}
+body.era-2010 .an{filter:drop-shadow(0 6px 5px rgba(0,0,0,.35)) saturate(1.25) brightness(1.06);-webkit-box-reflect:below 2px linear-gradient(transparent 68%,rgba(255,255,255,.4))}
+body.era-2010 .an::after{content:"";border-radius:16px;background:linear-gradient(115deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.1) 28%,transparent 34%)}
+body.era-2010 .gm{--q:#6a2fb8;--ql:#fff}
+body.era-2010 .face{border-radius:12px;border:1px solid #8fb0d0;background:linear-gradient(#b8c9dc,#eaf1f9) bottom/100% 24% no-repeat,linear-gradient(#cfe3f7,#fff 70%)}
+
+/* 2077 */
+body.era-2077{--bg:#05060f;--card:#0b1124;--ink:#e6faff;--mut:#9ec0d0;--line:#0e7490;--g:#00e5ff;--gt:#00131a;--y:#ff2bd6;--r:#ff5c7a;--soft:#121a33;background:radial-gradient(circle at 20% 0,#2a0a4a 0,transparent 45%),repeating-linear-gradient(90deg,rgba(0,229,255,.07) 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,rgba(0,229,255,.07) 0 1px,transparent 1px 40px),#05060f fixed}
+body.era-2077 :is(h1,h2,h3,.serving strong,.tile b,.nm,.qb,button,.lab){font-family:"Orbitron",system-ui,sans-serif!important}
+body.era-2077 h1{text-shadow:0 0 10px #00e5ff,0 0 26px #ff2bd6}
+body.era-2077 :is(.card,.meal,.tile,.tmx,.tabs,.day,.chip,.ghost,.op,.acts button,.seg button,.bub,.qt,input,select,textarea,.face){border-color:#00e5ff;box-shadow:0 0 8px rgba(0,229,255,.5),inset 0 0 6px rgba(0,229,255,.18)}
+body.era-2077 .meal{border-top-color:var(--mc)}
+body.era-2077 :is(.btn,.serving,.day.on,.chip.on,.tabs .on,.seg button.on,.tmx button[aria-pressed=true]){background:#00e5ff;color:#00131a;border-color:#fff;box-shadow:0 0 14px #00e5ff}
+body.era-2077 .stars button{color:#3a4a6a}
+body.era-2077 :is(.stars button.f,.stars:not(.done):hover button){color:#ff2bd6}
+body.era-2077 .stars:not(.done) button:hover~button{color:#3a4a6a}
+body.era-2077 .op:hover:not(:disabled){border-color:#ff2bd6}
+body.era-2077 .an{opacity:.9;filter:grayscale(1) sepia(1) hue-rotate(135deg) saturate(5) brightness(1.15) drop-shadow(0 0 9px #00e5ff);animation:holo 3s infinite}
+body.era-2077 .an::after{content:"";background:repeating-linear-gradient(0deg,rgba(0,229,255,.32) 0 1px,transparent 1px 4px);animation:scan 1.2s linear infinite}
+body.era-2077 .gm{--q:#2b0a4a;--ql:#00ffd5}
+body.era-2077 .pt{background:#ff2bd6}
+body.era-2077 .face{border:2px solid #00e5ff;background:repeating-linear-gradient(90deg,rgba(255,43,214,.7) 0 1px,transparent 1px 30px) 0 100%/100% 30% no-repeat,repeating-linear-gradient(0deg,rgba(255,43,214,.7) 0 1px,transparent 1px 10px) 0 100%/100% 30% no-repeat,linear-gradient(#14234d 0 0) 6% 70%/12% 40% no-repeat,linear-gradient(#1b2f66 0 0) 20% 70%/9% 55% no-repeat,linear-gradient(#14234d 0 0) 72% 70%/14% 48% no-repeat,linear-gradient(#1b2f66 0 0) 90% 70%/8% 60% no-repeat,linear-gradient(#0a0a2a,#2b0a4a)}
+@media(prefers-reduced-motion:reduce){.ban,.ban span{white-space:normal!important}}
+
+/* ---------- Drop 5: Feedback Ledger ---------- */
+.fbs{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.avg b{font:800 2.6rem/1 "Baloo 2",sans-serif}
+.fbm{flex:1;min-width:200px}
+.sb{position:relative;display:inline-block;color:var(--line);font-size:1.5rem;line-height:1;letter-spacing:2px;white-space:nowrap}
+.sb.sm{font-size:1.05rem}
+.sb-f{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;width:var(--p,0%);color:var(--y)}
+#fbbar{background:var(--y);width:0;transition:width .6s}
+.fbc{display:flex;gap:12px;align-items:flex-start}
+.fbc .av{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--soft);border:2px solid var(--line)}
+.fbh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fbt{margin:4px 0}
+.tomr{margin:6px 0 0;padding:6px 10px;background:var(--soft);border-radius:10px;font-size:.88rem}
+.tomr b{color:var(--g)}
+/* ---------- Drop 6: Hostile Takeover ---------- */
+html.hx{overflow:hidden}
+.crk{position:absolute;inset:0;pointer-events:none;z-index:3}
+.crk svg{width:100%;height:100%;display:block}
+.cage{position:absolute;inset:-8px -6px -2px;z-index:6;pointer-events:none;border:4px solid #2b2b2b;border-radius:12px 12px 6px 6px;background:repeating-linear-gradient(90deg,#2b2b2b 0 5px,transparent 5px 19px);box-shadow:0 0 0 2px #9aa}
+.cage::before{content:"";position:absolute;left:-6px;right:-6px;top:-8px;height:10px;background:#444;border-radius:6px}
+.lk{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);pointer-events:auto;width:38px;height:38px;border-radius:50%;border:2px solid #222;background:#f4b22e;font-size:1.1rem;line-height:1;padding:0;cursor:pointer}
+.rvb{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;max-width:min(450px,calc(100vw - 190px));display:flex;gap:10px;align-items:center;background:#5b21b6;color:#fff;border:3px solid #a3e635;border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-family:"DM Sans",system-ui,sans-serif}
+.rvb p{margin:2px 0;line-height:1.3}
+.rvb .rvm svg{width:64px;height:76px;display:block}
+.rvn{font:800 1.25rem "Baloo 2",sans-serif;color:#a3e635;letter-spacing:.5px}
+.rvt{font-weight:700}.rvs{font-size:.82rem;color:#f3e8ff}.rvh{font-size:.72rem;color:#e9d5ff;opacity:.9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:560px){.rvb{top:8px;bottom:auto;left:8px;right:8px;max-width:none}}
+[data-m=sad] .sweat,[data-m=scared] .sweat{opacity:1}
+
+/* ---------- Drop 7: The Bouncer ---------- */
+#gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:var(--bg);overflow:auto}
+.gbox{max-width:480px;width:100%;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.gtag{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.gts{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:230px;padding-top:80px;margin:6px 0}
+.gts::before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:160px;height:200px;border:6px solid var(--ink);border-bottom:0;border-radius:80px 80px 0 0;background:var(--soft);transition:background .3s}
+.gts.open::before{background:var(--y)}
+#gts .tom.in .bub{right:auto;left:calc(100% + 8px);bottom:50px;width:min(170px,36vw);max-width:none}
+@media(max-width:480px){.gts{padding-top:120px}#gts .tom.in .bub{left:50%;transform:translateX(-50%);bottom:100%;width:min(220px,80vw);margin-bottom:4px}}
+.gq{font-weight:700;font-size:1.1rem;margin:8px 0 12px}
+#gf{display:flex;gap:8px}
+#ga{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);color:var(--ink)}
+.gm{min-height:1.5em;margin:10px 0 0;font-weight:700}
+.gl{margin:6px 0 0;font:800 1.3rem "Baloo 2",sans-serif;color:var(--r);min-height:1.4em}
+#gb:disabled,#ga:disabled{opacity:.55;cursor:not-allowed}
+
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="px" x="0" y="0" width="100%" height="100%"><feFlood x="1" y="1" width="2" height="2"/><feComposite width="4" height="4"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2"/></filter></svg>
+<div class="ban" aria-hidden="true"><span>★ Welcome to my HOMEPAGE! ★ Best viewed in Netscape Navigator at 800x600 ★ Now serving: DAL ★ Please sign my guestbook ★ Under construction ★</span></div>
+<div class="wrap">
+<header class="top"><div><h1>Hostel Mess Board</h1><div class="mut" id="dateline"></div><span class="badge" id="eotm" hidden>Employee of the Month, QuickBite</span></div><button class="ghost" id="theme"></button></header>
+<div class="tmx" role="group" aria-label="Time machine"><b>Time machine</b><button data-act="era" data-v="1999" aria-pressed="false">1999</button><button data-act="era" data-v="2010" aria-pressed="false">2010</button><button data-act="era" data-v="2077" aria-pressed="false">2077</button><button data-act="era" data-v="now" aria-pressed="true">Now</button></div>
+<div class="serving" id="serving" role="status"></div>
+<nav class="tabs" aria-label="Sections"><button data-act="tab" data-v="menu" class="on">Menu</button><button data-act="tab" data-v="campus">Campus</button><button data-act="tab" data-v="stats">Stats</button><button data-act="tab" data-v="feedback">Feedback</button><button data-act="tab" data-v="game">Interview</button></nav>
+<main>
+<section id="tab-menu">
+<h2 id="daytitle"></h2>
+<div class="days" id="days"></div>
+<div class="legend mut"><span><i class="vd"></i>Veg</span><span><i class="vd nv"></i>Non-veg</span><span>Skip a meal you won’t eat so the kitchen cooks less.</span></div>
+<div class="meals" id="meals"></div>
+<div class="card" style="margin-top:12px"><label for="note"><b>Note about the food</b></label><input id="note" placeholder="Too salty? Great paneer? Tell us.">
+<div class="row"><button class="btn" id="submit">Submit report</button><span class="ok" id="status" role="status"></span></div></div>
+</section>
+<section id="tab-campus" hidden>
+<div class="card"><h2>Notice board</h2><div id="notices"></div></div>
+<div class="card"><h2>Complaint box</h2><label for="ccat" class="mut">What is it about?</label><select id="ccat"></select>
+<label for="ctxt" class="mut" style="display:block;margin-top:8px">Describe the problem</label><textarea id="ctxt" rows="3" placeholder="Room, floor and what exactly is wrong"></textarea>
+<div class="row"><button class="btn" data-act="csave">Log complaint</button><span class="mut">Saved on this device. Copy it to send to the warden.</span></div>
+<ul class="pl" id="clist" style="margin-top:8px"></ul></div>
+<div class="card"><h2>Help and emergency</h2><div id="contacts"></div></div>
+</section>
+<section id="tab-stats" hidden></section>
+<section id="tab-feedback" hidden>
+<div class="card" id="fbsum"><h2>Feedback Ledger</h2><p class="mut">Old feedback found in the archives, decoded: Roman-numeral ratings, Unix timestamps in IST, base-64 photos and one comment that was saved backwards.</p>
+<div class="fbs"><div class="avg"><b id="fbavg">0.0</b><span class="mut"> / 5</span></div><div class="fbm"><span class="sb" id="fbstars" role="img"><span class="sb-f" id="fbfill" aria-hidden="true">★★★★★</span><span aria-hidden="true">★★★★★</span></span><div class="track" aria-hidden="true"><b id="fbbar"></b></div><div class="mut" id="fbcnt"></div></div></div></div>
+<div id="fblist"></div></section>
+<section id="tab-game" hidden><div class="card gm">
+<div id="g-start"><div class="gh"><div id="rv0"></div><div><h2>Hire or Fire</h2><p><b class="qb">QuickBite</b> is hiring. Tiffin Tom is the candidate and Zippy the delivery bot is the interviewer. Drain Zippy’s patience to zero before Tom’s confidence runs out.</p><p class="mut" id="recd"></p></div></div>
+<div class="row" id="dfs"><button class="chip" data-act="dif" data-v="easy">Easy</button><button class="chip on" data-act="dif" data-v="normal">Normal</button><button class="chip" data-act="dif" data-v="hard">Hard</button></div>
+<div class="row"><button class="btn" data-act="gstart">Start interview</button></div></div>
+<div id="g-play" hidden>
+<div class="mts"><div id="cw"><div class="ml"><span>Tom’s confidence</span><b id="cn">100</b></div><div class="mt"><b id="cb" class="cf"></b></div></div><div id="pw"><div class="ml"><span>Zippy’s patience</span><b id="pn">100</b></div><div class="mt"><b id="pb" class="pt"></b></div></div></div>
+<p class="mut" id="stt"></p>
+<div class="face"><div id="rv"></div><div id="ts"></div></div><div class="arena"><div class="spk"><div class="qt" id="qt" aria-live="polite"></div><div class="rl" id="rl"></div></div></div>
+<div class="tm"><span id="tn"></span><div class="mt"><b id="tb"></b></div></div>
+<div class="ops" id="ops"></div></div>
+<div id="g-end" hidden><div class="gh"><div id="rv1"></div><div><h2 id="et"></h2><p id="es"></p><button class="btn" data-act="gstart">Rematch</button></div></div></div>
+</div></section>
+</main>
+<div class="e99">You are visitor <span class="odo">#000042</span><br><small>Sign my guestbook! Email me! Best viewed at 800x600.</small></div>
+</div>
+
+<div class="tom" id="tom" data-m="happy">
+<div class="bub" id="bub" role="status" aria-live="polite"></div>
+<div class="fig" id="fig"><div class="an" id="an" role="img" aria-label="Tiffin Tom, a steel tiffin box mascot in 3D"><div class="bx" id="bx"><i class="sd l"></i><i class="sd r"></i><i class="sd t"></i><i class="sd k"></i><svg class="ly" style="--z:0px" viewBox="0 0 120 150">
+<defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#8d9aa0"/><stop offset=".35" stop-color="#f1f4f5"/><stop offset=".7" stop-color="#cfd8dc"/><stop offset="1" stop-color="#7b898f"/></linearGradient><clipPath id="ec"><circle r="9"/></clipPath></defs>
+<path d="M42 24Q42 6 60 6Q78 6 78 24" fill="none" stroke="#5b6a70" stroke-width="5" stroke-linecap="round"/></svg><svg class="ly" style="--z:16px" viewBox="0 0 120 150">
+<rect x="6" y="34" width="6" height="100" rx="3" fill="#5b6a70"/><rect x="108" y="34" width="6" height="100" rx="3" fill="#5b6a70"/>
+<rect x="14" y="106" width="92" height="36" rx="8" fill="url(#st)" stroke="#44525a" stroke-width="3"/><rect x="26" y="116" width="4" height="18" rx="2" fill="#fff" opacity=".7"/>
+<rect x="16" y="38" width="88" height="72" rx="10" fill="url(#st)" stroke="#44525a" stroke-width="3"/>
+<rect x="12" y="28" width="96" height="13" rx="6" fill="url(#st)" stroke="#44525a" stroke-width="3"/>
+</svg><svg class="ly" style="--z:19px" viewBox="0 0 120 150"><ellipse class="chk" id="ck1" cx="28" cy="86" rx="7" ry="4"/><ellipse class="chk" id="ck2" cx="92" cy="86" rx="7" ry="4"/>
+</svg><svg class="ly" style="--z:25px" viewBox="0 0 120 150"><g transform="translate(42 52)"><path class="brw" id="bl" d="M-9 0H9"/></g><g transform="translate(78 52)"><path class="brw" id="br" d="M-9 0H9"/></g>
+</svg><svg class="ly" style="--z:22px" viewBox="0 0 120 150"><g transform="translate(42 67)"><circle r="9" fill="#fff" stroke="#2b3a41" stroke-width="1.5"/><g clip-path="url(#ec)"><g class="pup"><circle r="4.8" fill="#1b2a25"/><circle cx="1.6" cy="-1.8" r="1.5" fill="#fff"/></g><path class="hrt" d="M0 5C-8 0-6-7 0-3C6-7 8 0 0 5Z" fill="#e0405a"/><rect class="lid" x="-10" y="-10" width="20" height="20" fill="#cfd8dc"/></g></g>
+<g transform="translate(78 67)"><circle r="9" fill="#fff" stroke="#2b3a41" stroke-width="1.5"/><g clip-path="url(#ec)"><g class="pup"><circle r="4.8" fill="#1b2a25"/><circle cx="1.6" cy="-1.8" r="1.5" fill="#fff"/></g><path class="hrt" d="M0 5C-8 0-6-7 0-3C6-7 8 0 0 5Z" fill="#e0405a"/><rect class="lid" x="-10" y="-10" width="20" height="20" fill="#cfd8dc"/></g></g>
+</svg><svg class="ly" style="--z:24px" viewBox="0 0 120 150"><path id="mouth" d="M47 80Q60 94 73 80" fill="none" stroke="#1b2a25" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><svg class="ly" style="--z:38px" viewBox="0 0 120 150"><path class="ex drool" d="M70 94q-3 7 0 10q3-3 0-10z" fill="#7cc4ec"/><path class="ex sweat" d="M101 48q-5 8 0 11q5-3 0-11z" fill="#5bb6e8"/>
+<path class="ex heart" d="M100 24C92 18 95 10 100 15C105 10 108 18 100 24Z" fill="#e0405a"/><text class="ex zz" x="96" y="24" font-size="16" font-weight="800" fill="#5b6a70">z z</text>
+<g class="ex steam" fill="none" stroke="#d4402a" stroke-width="3" stroke-linecap="round"><path d="M92 22q-4-5 0-9M100 22q-4-5 0-9"/></g>
+</svg></div></div><span class="nm">Tiffin Tom</span><span class="lab" id="lab">Happy</span></div>
+</div>
+
+<script>
+const MENU={Monday:{breakfast:["Poha","Boiled Eggs","Masala Chai"],lunch:["Dal Tadka","Steamed Rice","Roti","Aloo Gobhi"],snacks:["Samosa","Masala Chai"],dinner:["Paneer Butter Masala","Roti","Jeera Rice"]},
+Tuesday:{breakfast:["Idli & Sambar","Coconut Chutney","Filter Coffee"],lunch:["Rajma Masala","Steamed Rice","Roti","Cucumber Raita"],snacks:["Bread Pakora","Masala Chai"],dinner:["Dal Tadka","Bhindi Fry","Roti"]},
+Wednesday:{breakfast:["Aloo Paratha","Curd","Masala Chai"],lunch:["Chole","Jeera Rice","Roti","Salad"],snacks:["Veg Cutlet","Filter Coffee"],dinner:["Egg Curry","Paneer Butter Masala","Steamed Rice","Roti"]},
+Thursday:{breakfast:["Upma","Banana","Masala Chai"],lunch:["Sambar","Steamed Rice","Cabbage Poriyal","Papad"],snacks:["Bhel Puri","Masala Chai"],dinner:["Dal Tadka","Mix Veg","Roti"]},
+Friday:{breakfast:["Masala Dosa","Idli & Sambar","Filter Coffee"],lunch:["Kadhi Pakora","Steamed Rice","Aloo Jeera","Roti"],snacks:["Pav Bhaji","Masala Chai"],dinner:["Veg Biryani","Cucumber Raita"]},
+Saturday:{breakfast:["Puri Bhaji","Masala Chai"],lunch:["Khichdi","Curd","Aloo Gobhi","Papad"],snacks:["Samosa","Filter Coffee"],dinner:["Chole","Roti","Jeera Rice"]},
+Sunday:{breakfast:["Aloo Paratha","Boiled Eggs","Masala Chai"],lunch:["Veg Biryani","Paneer Butter Masala","Cucumber Raita"],snacks:["Maggi","Masala Chai"],dinner:["Dal Tadka","Steamed Rice","Roti"]}};
+/* Edit these to match your hostel: meal times in minutes from midnight, notices, complaint types, helplines */
+const T={breakfast:[450,570],lunch:[750,870],snacks:[1020,1080],dinner:[1170,1290]};
+const MC={breakfast:"#f4b22e",lunch:"#1f6b4f",snacks:"#d4402a",dinner:"#3b5b8c"};
+const NOTICES=["Water supply may be off Saturday 10–11 AM for tank cleaning.","Mess committee meeting: Sunday 6 PM, common room.","Keep your room number on every complaint so it gets fixed faster."];
+const CATS=["Mess food","Drinking water","Wi-Fi","Electrical or plumbing","Cleanliness","Security","Other"];
+const CONTACTS=[["Emergency: police, fire, ambulance","112"],["Ambulance","108"],["Women helpline","181"],["Tele-MANAS mental health support","14416"]];
+const MEALS=Object.keys(T),DAYS=Object.keys(MENU),WL=["none","some","lots"],KEY="hostel_mess_board_v2";
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>{const h=Math.floor(n/60),m=n%60;return(h%12||12)+(m?":"+String(m).padStart(2,"0"):"")+(h<12?" AM":" PM")};
+const dur=n=>n>=60?Math.floor(n/60)+"h "+n%60+"m":n+" min";
+const today=DAYS[(new Date().getDay()+6)%7];let day=today,tab="menu";
+function load(){const d={r:{},w:{},k:{},n:{},c:[]};try{const o=JSON.parse(localStorage.getItem("hostel_mess_board_data_v1")||"{}");if(o.ratings)d.r=o.ratings;if(o.waste)d.w=o.waste}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)Object.assign(d,s)}catch(e){}return d}
+let S=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Tiffin Tom ---------- */
+const MO={happy:{l:"Happy",b:[-8,-1,8,-1],lid:0,m:"M47 80Q60 94 73 80",f:"none",ck:.45,a:"bounce"},
+bored:{l:"Bored",b:[0,3,0,3],lid:.5,m:"M51 86Q60 83 69 86",f:"none",ck:0,a:"wig"},
+missed:{l:"Missed you",b:[-14,-2,14,-2],lid:0,m:"M46 79Q60 100 74 79Z",f:"#e0405a",ck:.8,a:"spin"},
+annoyed:{l:"Annoyed",b:[22,2,-22,2],lid:.35,m:"M50 90Q60 78 70 90",f:"none",ck:.6,a:"shake"},
+loving:{l:"Loving it",b:[-10,-3,10,-3],lid:0,m:"M45 78Q60 100 75 78Z",f:"#e0405a",ck:.9,a:"bounce"},
+yuck:{l:"Yuck",b:[16,1,-16,1],lid:.45,m:"M47 88Q53 80 60 88T73 88",f:"none",ck:.5,a:"shake"},
+hungry:{l:"Hungry",b:[-6,-4,6,-4],lid:0,m:"M52 78Q60 98 68 78Z",f:"#8c2f3a",ck:.4,a:"bounce"},
+shocked:{l:"Shocked",b:[-4,-8,4,-8],lid:0,m:"M55 82a5 6 0 1 0 10 0a5 6 0 1 0-10 0Z",f:"#1b2a25",ck:0,a:"shake"},
+nervous:{l:"Nervous",b:[-14,-3,14,-3],lid:.1,m:"M49 86Q54 81 59 86T69 86",f:"none",ck:.15,a:"wig"},
+panicking:{l:"Panicking",b:[-8,-9,8,-9],lid:0,m:"M50 79Q60 104 70 79Z",f:"#8c2f3a",ck:0,a:"shake"}};
+const L={happy:{click:["Nice click! Every rating helps tomorrow’s plate.","Look at you, champion of the mess board!"],type:["Ooh, a thoughtful food critic!","Great notes make great meals."],hover:["Shiny steel, freshly polished for you!","Need a lunch buddy? You’ve got Tom."],img:["Doesn’t that look delicious? Well, almost.","Fancy plating, mess edition!"],bottom:["All the way down here? Gold star for curiosity.","Bottom of the board! You’re thorough."],copy:["Sharing the menu with friends? Love it.","Ctrl+C! Spreading the good food news."],dbl:["Double-click energy! Ready for seconds?","Twice the clicks, twice the appetite!"],resize:["Looking sharp at any window size!","Everything fits like a neat tiffin."]},
+bored:{click:["Oh look, someone remembered how a mouse works.","A click! Should I throw a parade?"],type:["Oh, you DO have fingers.","Writing a novel after ghosting me?"],hover:["Oh, now you notice me?","Just rusting in the corner. Don’t mind me."],img:["Staring at pictures of food. Thrilling.","Nice picture. Still bored."],bottom:["Riveting scenery down here, truly.","Scrolled down to ignore me faster?"],copy:["Copying the menu and ignoring me. Classic.","Steal the menu, leave me bored."],dbl:["Two clicks. Don’t strain yourself.","Double-clicking won’t cure the silence."],resize:["Resizing the window? Peak entertainment.","Still bored, just a different shape."]},
+annoyed:{click:["Clicking won’t make the dal any thicker.","Quit poking buttons like you’re poking cold paneer."],type:["Spell-checking won’t fix today’s sambar.","Writing a complaint essay? Unbelievable."],hover:["Hands off the stainless steel!","Still mad about that chase. Hover elsewhere."],img:["Looking at pictures won’t make the food better.","That picture is nicer than the real thing."],bottom:["Nothing down here except cold roti and regret.","Bottom reached, just like my patience."],copy:["Copying the menu won’t make it taste better.","Stealing evidence for the hostel group chat?"],dbl:["Double-clicking won’t get you double servings.","Once wasn’t annoying enough?"],resize:["Shrinking the window won’t shrink my annoyance.","Stop jiggling the screen, I’m steel, not jelly."]},
+missed:{click:["So glad you’re back and clicking around!","Good to see you in action again!"],type:["Tell me all about your day, and today’s food!","I missed your food opinions!"],hover:["Aw, checking in on me first? You’re the best!","So happy you’re back!"],img:["Look what you missed while you were away!","Pretty plates, and you’re here to see them."],bottom:["Exploring the whole page already? Welcome back!","So happy you made it to the bottom."],copy:["Taking the menu to other tabs? Love it!","Glad you returned for the good stuff!"],dbl:["Double clicks of joy. Welcome back!","I missed that enthusiasm!"],resize:["Making yourself comfortable again?","Welcome back! Any window size suits you."]}};
+const SP={hi:["Five-star energy! The cook is blushing.","That dish just made someone’s week."],lo:["Ouch. I felt that in my hinges.","Noted. The kitchen should hear about this."],mid:["Fair enough. Honest ratings help most."],lots:["That much left over? The bins are crying.","Lots of waste. Let’s trim tomorrow’s portion."],none:["Clean plates! Proud of you."],skip:["Skipping saves food. Smart.","Not eating? One less plate wasted."],sub:["Report saved. Thanks for helping the mess improve!"],cmp:["Complaint logged. Specific details get fixed faster."],
+bored:["Hello? Did the mess food put you to sleep?","Oh sure, leave me here like leftover upma.","Fifteen seconds of silence. Thrilling company."],missed:["You came back! I kept your seat warm.","Missed you! Ready to rate some food?"],chase:["Too slow! Faster than the warden, huh?","Missed again. Try using a spoon.","Almost! Do you chase extra curd like this too?"]};
+const svg=$("an"),bx=$("bx"),tom=$("tom"),bub=$("bub");let cur="happy",last="",lastT=0,ft,mt,it,wasHidden=false,dodge=0,TR=false,BG=false;const PLS=new Set();
+const pick=a=>{const c=a.filter(x=>x!==last);const p=c.length?c:a;return p[Math.floor(Math.random()*p.length)]};
+let qt;function say(line,force){if(!line||line===last)return;if(TR&&!PLS.has(line))return;const n=Date.now(),w=2000-(n-lastT);if(w>0){if(force){clearTimeout(qt);qt=setTimeout(()=>say(line,1),w)}return}lastT=n;last=line;bub.textContent=line;bub.classList.add("v");clearTimeout(ft);ft=setTimeout(()=>bub.classList.remove("v"),3000)}
+Object.assign(L,{loving:{click:["Aww, you’re spoiling me!","Best day ever on the mess board!"],type:["Your words are my favourite dish.","Keep going, I’m all heart-eyes!"],hover:["Hearts everywhere. Hello, friend!","You make my steel go warm."]},
+yuck:{click:["Ugh. That click smells like old dal.","Bleh. I can still taste it."],type:["Write it all down. The kitchen must hear this.","Careful, my face is still scrunched."],hover:["Don’t look at me, I’m grossed out.","I’m not smiling after that."]},
+hungry:{click:["My stomach rumbles louder than your clicks!","Click faster, the food is getting cold!"],type:["Type quickly, then go eat!","Don’t write a novel, just go eat!"],hover:["Is that a samosa in your pocket?","Stop admiring me and go eat!"]},
+shocked:{click:["Whoa! Where did that button go?!","Did you see that?!"],type:["Still typing after THAT?","I can’t believe my eyes!"],hover:["It moved! It actually moved!","I’m still processing that!"]},
+nervous:{click:["Um, was that click a good sign?","Gulp. Everyone’s watching."],type:["Is that about me? It’s about me.","Please be nice in the notes."],hover:["Hi! Ignore my shaky hinges.","Oh no, did I say something wrong?"]},
+panicking:{click:["AAH! Too many clicks!","Everything is on fire! Metaphorically!"],type:["Stop typing, I can’t take it!","Who is writing what?!"],hover:["I’m fine! Totally fine!!","Please don’t look at me right now!"]}});
+const FB={loving:"happy",hungry:"happy",shocked:"happy",yuck:"annoyed",nervous:"happy",panicking:"annoyed"};
+const LE={"1999":{click:["Click! Hold on, this is loading on dial-up…","Please wait… the modem is screeching again."],type:["Typing in real time? Wow, what a fast connection!","Careful, don’t pick up the phone and kick us offline."],hover:["You found me! Sign my guestbook?","Best viewed in Netscape. Hi there!"],img:["That picture took six minutes to download.","Look, a JPEG! Please don’t right-click save."],bottom:["You reached the bottom! No more frames, I promise.","The end of the page. Go sign the guestbook!"],copy:["Copied! Now paste it onto a floppy disk.","Ctrl+C on a menu? Print it on a dot matrix!"],dbl:["Double-click! Slow down, you’ll crash Windows 98.","Two clicks! The hourglass is spinning…"],resize:["Resizing at 800x600? Fancy monitor!","The page wobbled. Is it the Y2K bug?"],sw:["Back to 1999! Please wait, the modem is dialling…","Welcome to the information superhighway!"]},
+"2010":{click:["Click! So smooth, so Web 2.0!","Shiny button, shiny click. Very AJAX of you."],type:["Typing live with no page reload. Magic!","That note deserves a retweet. Hashtag mess."],hover:["Check my glossy finish, fresh out of beta!","Add me on Facebook? I’m very shiny."],img:["Nice photo! I’d like that picture.","Fancy plating, now with a drop shadow."],bottom:["Bottom reached! Follow us on Twitter.","No infinite scroll yet, so well done."],copy:["Copied! Share it on your wall.","Ctrl+C! Bookmark this on Delicious."],dbl:["Double-click! Easy there, it’s not Flash.","Two clicks! Someone loves rounded corners."],resize:["Resizing for your netbook? Smart.","Layout adjusted. Even IE6 can’t break me."],sw:["Welcome to 2010! Everything is glossy now.","Web 2.0 mode on. Rounded corners activated!"]},
+"2077":{click:["Input accepted. Neural link latency: 2 ms.","Click confirmed. The mainframe approves."],type:["Brainwave transcription active. Keep typing!","Your keystrokes are encrypted by quantum dal."],hover:["Hologram online. Hello, human.","Scanning you… friendly. Welcome!"],img:["Rendering this meal in 16K. Looks synthetic!","Image decoded. That lunch may be lab-grown."],bottom:["Page terminus reached. The drones are watching.","End of the feed. Teleporting back is free."],copy:["Data cloned to your neural implant.","Copy complete. Transmitting to the Mars hostel."],dbl:["Double tap detected. Rocket boosters engaged!","Two pulses! Shields at 100%."],resize:["Viewport reshaped by gravity drive.","Screen morphed. Reality is adjustable."],sw:["Welcome to 2077! Enjoy your synth dal.","Time jump complete. The year is 2077."]}};
+let era="now";const EK="hostel_mess_era_v1";
+function setEra(n,quiet){n=String(n);if(n!=="now"&&!LE[n])n="now";era=n;const cl=document.body.classList;cl.remove("era-1999","era-2010","era-2077");if(n!=="now")cl.add("era-"+n);
+document.querySelectorAll(".tmx button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===n)));
+$("rv0").innerHTML=rivalSVG(rk.rv0);if(!$("g-play").hidden||G)$("rv").innerHTML=rivalSVG(rk.rv);$("rv1").innerHTML=rivalSVG(rk.rv1);
+try{localStorage.setItem(EK,n)}catch(e){}
+if(!quiet){mood("shocked",1400);svg.classList.add("spin");if(n!=="now")say(pick(LE[n].sw),1);else say("Back to now! Normal service resumed.",1)}}
+window.setEra=setEra;
+function ev(k){if(BG)return;if(TR){say(k==="hover"?pick(WHISP):pick(PLEA));return}if(tab==="game")return;const base=(L[cur]&&L[cur][k])||(L[FB[cur]]&&L[FB[cur]][k]),el=era!=="now"&&LE[era][k];let p=base;if(el)p=(cur==="bored"||cur==="annoyed"||cur==="missed")?(base||[]).concat(el):el;if(p&&p.length)say(pick(p))}
+window.setMood=(n,ms)=>{n=String(n).toLowerCase();if(n.indexOf("missed")===0)n="missed";if(MO[n])mood(n,ms)};
+function mood(k,back){if(TR&&k!=="scared")return;clearTimeout(mt);cur=k;const o=MO[k];tom.dataset.m=k;svg.style.setProperty("--lid",o.lid);
+$("bl").style.transform="rotate("+o.b[0]+"deg) translateY("+o.b[1]+"px)";$("br").style.transform="rotate("+o.b[2]+"deg) translateY("+o.b[3]+"px)";
+$("mouth").setAttribute("d",o.m);$("mouth").setAttribute("fill",o.f);$("ck1").style.opacity=$("ck2").style.opacity=o.ck;$("lab").textContent=o.l;
+svg.classList.remove("bounce","shake","spin","wig");void svg.getBoundingClientRect();svg.classList.add(o.a);if(back)mt=setTimeout(()=>mood("happy"),back)}
+function blink(){svg.classList.add("blink");setTimeout(()=>svg.classList.remove("blink"),130);setTimeout(blink,2500+Math.random()*3000)}
+function activity(){if(cur==="bored")mood("happy");clearTimeout(it);it=setTimeout(()=>{if(document.visibilityState==="visible"&&cur==="happy"&&tab!=="game"&&!BG){mood("bored");say(pick(SP.bored));setTimeout(trick,4500)}},15000)}
+function trick(){if(cur!=="bored")return;const d=new Date(),m=d.getHours()*60+d.getMinutes();let n=MEALS.find(k=>T[k][0]>m),dn=today;if(!n){n="breakfast";dn=DAYS[(DAYS.indexOf(today)+1)%7]}
+mood("hungry",5000);svg.classList.add("spin");say("Ta-da! Next up is "+n+": "+MENU[dn][n].slice(0,2).join(" and ")+". Hungry yet?",1)}
+let raf;addEventListener("mousemove",e=>{activity();if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=svg.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(3,d/40)/d;if(!matchMedia("(prefers-reduced-motion:reduce)").matches){bx.style.setProperty("--ry",(-10+Math.max(-30,Math.min(30,dx/14)))+"deg");bx.style.setProperty("--rx",Math.max(-22,Math.min(22,-dy/14))+"deg")}
+svg.querySelectorAll(".pup").forEach(p=>p.setAttribute("transform","translate("+dx*k+" "+dy*k+")"))})},{passive:true});
+["keydown","scroll","touchstart"].forEach(t=>addEventListener(t,activity,{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){wasHidden=true;clearTimeout(it)}else if(wasHidden){wasHidden=false;mood("missed",5000);say(pick(SP.missed),1);activity()}});
+$("fig").addEventListener("mouseenter",()=>ev("hover"));
+document.addEventListener("copy",()=>ev("copy"));
+document.addEventListener("dblclick",()=>ev("dbl"));addEventListener("resize",()=>ev("resize"));
+document.addEventListener("mouseover",e=>{if(e.target.classList&&e.target.classList.contains("mi"))ev("img")});
+let atB=false;addEventListener("scroll",()=>{const b=innerHeight+scrollY>=document.documentElement.scrollHeight-8;if(b&&!atB)ev("bottom");atB=b},{passive:true});
+["note","ctxt"].forEach(i=>$(i).addEventListener("input",()=>ev("type")));
+
+/* ---------- Menu ---------- */
+function serving(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),c=MEALS.find(k=>m>=T[k][0]&&m<T[k][1]);
+if(c)$("serving").innerHTML="<div><small>Now serving</small><strong>"+c+"</strong></div><div class=r>Ends in "+dur(T[c][1]-m)+"<br>"+MENU[today][c].slice(0,3).map(esc).join(", ")+"</div>";
+else{let n=MEALS.find(k=>T[k][0]>m),w,dn=today;if(n)w=T[n][0]-m;else{n="breakfast";w=T.breakfast[0]-m+1440;dn=DAYS[(DAYS.indexOf(today)+1)%7]}
+$("serving").innerHTML="<div><small>Next up</small><strong>"+n+"</strong></div><div class=r>Starts in "+dur(w)+" at "+fmt(T[n][0])+"<br>"+MENU[dn][n].slice(0,3).map(esc).join(", ")+"</div>"}return c}
+const rt=(d,m,x)=>((S.r[d]||{})[m]||{})[x];
+function stars(m,i,x){const v=rt(day,m,x);return'<div class="stars'+(v?" done":"")+'" role="group" aria-label="Rate '+esc(x)+'">'+[1,2,3,4,5].map(n=>'<button data-act="rate" data-m="'+m+'" data-i="'+i+'" data-v="'+n+'" class="'+(v>=n?"f":"")+'"'+(v?" disabled":"")+' aria-label="'+n+' stars">★</button>').join("")+(v?'<span class="mut">'+v+"/5</span>":"")+"</div>"}
+const GL={breakfast:"<path d='M18 20h24v10a12 12 0 0 1-24 0zM42 23h4a4 4 0 0 1 0 8h-4M26 8q-3 4 0 7M34 8q-3 4 0 7' fill='none' stroke='~' stroke-width='3' stroke-linecap='round'/>",lunch:"<circle cx='32' cy='24' r='16' fill='none' stroke='~' stroke-width='3'/><circle cx='26' cy='21' r='4' fill='~'/><circle cx='38' cy='21' r='4' fill='~'/><circle cx='32' cy='31' r='4' fill='~'/>",snacks:"<path d='M32 8L52 38H12z' fill='~' fill-opacity='.35' stroke='~' stroke-width='3' stroke-linejoin='round'/>",dinner:"<path d='M12 26h40a20 20 0 0 1-40 0z' fill='~' fill-opacity='.35' stroke='~' stroke-width='3' stroke-linejoin='round'/><path d='M24 10q-3 4 0 7M32 8q-3 4 0 7M40 10q-3 4 0 7' fill='none' stroke='~' stroke-width='3' stroke-linecap='round'/>"};
+const mealImg=m=>"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'><rect width='64' height='48' rx='8' fill='"+MC[m]+"' fill-opacity='.15'/>"+GL[m].replace(/~/g,MC[m])+"</svg>");
+function card(m){const sk=(S.k[day]||{})[m],w=(S.w[day]||{})[m];
+return'<article class="meal" style="--mc:'+MC[m]+'"><img class="mi" alt="'+m+' illustration" src="'+mealImg(m)+'"><div class="mh"><h3>'+m+'</h3><span class="mut">'+fmt(T[m][0])+" – "+fmt(T[m][1])+'</span></div><ul class="dl">'+MENU[day][m].map((x,i)=>'<li class="dish"><span><i class="vd'+(/egg/i.test(x)?" nv":"")+'"></i>'+esc(x)+"</span>"+stars(m,i,x)+"</li>").join("")+
+'</ul><div class="mf"><button class="chip'+(sk?" on":"")+'" data-act="skip" data-m="'+m+'" aria-pressed="'+!!sk+'">'+(sk?"Skipping this meal":"Skip this meal")+'</button><div class="seg" role="group" aria-label="Report waste"><span>Waste</span>'+WL.map(l=>'<button data-act="waste" data-m="'+m+'" data-v="'+l+'" class="'+(w===l?"on":"")+'">'+l+"</button>").join("")+"</div></div></article>"}
+function renderMenu(){$("daytitle").textContent=day===today?"Today’s menu":day+"’s menu";
+$("days").innerHTML=DAYS.map(d=>'<button class="day'+(d===day?" on":"")+'" data-act="day" data-v="'+d+'" aria-pressed="'+(d===day)+'">'+d.slice(0,3)+(d===today?'<i class="td" title="Today"></i>':"")+"</button>").join("");
+$("meals").innerHTML=MEALS.map(card).join("");$("note").value=S.n[day]||""}
+
+/* ---------- Campus ---------- */
+function renderCampus(){$("clist").innerHTML=S.c.length?S.c.map(c=>'<li class="cm'+(c.d?" done":"")+'"><div><b>'+esc(c.cat)+'</b> <span class="mut">'+c.t+"</span><p>"+esc(c.x)+'</p></div><div class="acts"><button data-act="ccopy" data-v="'+c.id+'">Copy</button><button data-act="cres" data-v="'+c.id+'">'+(c.d?"Reopen":"Mark resolved")+'</button><button data-act="cdel" data-v="'+c.id+'">Delete</button></div></li>').join(""):'<li class="mut">No complaints yet. Spot a problem? Log it above.</li>'}
+
+/* ---------- Stats ---------- */
+function renderStats(){const t={};for(const d in S.r)for(const m in S.r[d])for(const x in S.r[d][m]){const o=t[x]||(t[x]={s:0,n:0});o.s+=S.r[d][m][x];o.n++}
+const a=Object.entries(t).map(([k,v])=>({k,a:v.s/v.n,n:v.n})).sort((p,q)=>q.a-p.a);
+const dw=DAYS.map(d=>{const c={none:0,some:0,lots:0};MEALS.forEach(m=>{const w=(S.w[d]||{})[m];if(w)c[w]++});return{d,c,p:c.some+2*c.lots,n:c.none+c.some+c.lots}});
+const nr=a.reduce((s,x)=>s+x.n,0),nw=dw.reduce((s,x)=>s+x.n,0),sk=Object.values(S.k).reduce((s,o)=>s+Object.values(o).filter(Boolean).length,0);
+$("tab-stats").innerHTML='<div class="tiles"><div class="tile"><b>'+nr+'</b>ratings</div><div class="tile"><b>'+nw+'</b>waste reports</div><div class="tile"><b>'+sk+'</b>meals skipped</div></div>'+
+(a.length>1?'<p class="card"><b>'+esc(a[0].k)+"</b> is the favourite at "+a[0].a.toFixed(1)+". <b>"+esc(a[a.length-1].k)+"</b> needs work at "+a[a.length-1].a.toFixed(1)+".</p>":"")+
+'<div class="two"><div class="card"><h2>Dishes, best to worst</h2>'+(a.length?a.map(x=>'<div class="bar"><span>'+esc(x.k)+'</span><span class="track"><b style="width:'+x.a/5*100+'%"></b></span><span>'+x.a.toFixed(1)+" ("+x.n+")</span></div>").join(""):'<p class="mut">Nothing rated yet. Rate a dish on the Menu tab.</p>')+
+'</div><div class="card"><h2>Waste by day</h2><p class="mut">Green none, yellow some, red lots. Score = some + 2 × lots.</p>'+dw.map(x=>'<div class="bar"><span>'+x.d+'</span><span class="track"><b style="width:'+x.c.none*25+'%"></b><b class="s" style="width:'+x.c.some*25+'%"></b><b class="l" style="width:'+x.c.lots*25+'%"></b></span><span>'+(x.n?x.p:"–")+"</span></div>").join("")+"</div></div>"}
+
+/* ---------- Actions ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(b)ev("click");const x=e.target.closest("[data-act]");if(!x)return;const a=x.dataset.act,v=x.dataset.v,m=x.dataset.m;
+if(a==="tab"){tab=v;if(tab!=="game"&&G)setMood("happy");seat(tab==="game"&&!!G);if(tab==="game"&&G)tmood();["menu","campus","stats","feedback","game"].forEach(k=>{$("tab-"+k).hidden=k!==tab});document.querySelectorAll(".tabs button").forEach(t=>t.classList.toggle("on",t.dataset.v===tab));if(tab==="stats")renderStats()}
+else if(a==="day"){day=v;renderMenu()}
+else if(a==="rate"){const dish=MENU[day][m][+x.dataset.i];if(rt(day,m,dish))return;((S.r[day]=S.r[day]||{})[m]=S.r[day][m]||{})[dish]=+v;save();renderMenu();
+if(+v>=4){mood("loving",3500);say(pick(SP.hi),1)}else if(+v<=2){mood("yuck",3500);say(pick(SP.lo),1)}else{mood("happy");say(pick(SP.mid),1)}}
+else if(a==="waste"){(S.w[day]=S.w[day]||{})[m]=v;save();renderMenu();if(v==="lots"){mood("yuck",3500);say(pick(SP.lots),1)}else if(v==="none"){mood("loving",3000);say(pick(SP.none),1)}}
+else if(a==="skip"){const o=S.k[day]=S.k[day]||{};o[m]=!o[m];save();renderMenu();if(o[m])say(pick(SP.skip),1)}
+else if(a==="csave"){const t=$("ctxt").value.trim();if(!t){$("ctxt").focus();return}S.c.unshift({id:Date.now(),cat:$("ccat").value,x:t,t:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"}),d:0});$("ctxt").value="";save();renderCampus();say(pick(SP.cmp),1)}
+else if(a==="cres"){const c=S.c.find(i=>i.id==v);if(c)c.d=c.d?0:1;save();renderCampus()}
+else if(a==="cdel"){S.c=S.c.filter(i=>i.id!=v);save();renderCampus()}
+else if(a==="ccopy"){const c=S.c.find(i=>i.id==v);try{navigator.clipboard.writeText("Complaint ("+c.cat+", "+c.t+"): "+c.x);x.textContent="Copied"}catch(err){x.textContent="Copy failed"}}});
+$("note").addEventListener("input",e=>{S.n[day]=e.target.value;save()});
+
+/* ---------- Submit (dodges 3 times on mouse, never blocks keyboard or touch) ---------- */
+const sb=$("submit");let cx=0,cy=0,st;
+let dt=0;const gap=(e,r)=>Math.hypot(Math.max(r.left-e.clientX,0,e.clientX-r.right),Math.max(r.top-e.clientY,0,e.clientY-r.bottom));
+addEventListener("mousemove",e=>{if(dodge>3||Date.now()-dt<700||!matchMedia("(hover:hover)").matches)return;const r=sb.getBoundingClientRect();if(gap(e,r)>80)return;dt=Date.now();dodge++;
+if(dodge<=3){let nx,ny,k=0;do{nx=Math.max(cx+8-r.left,Math.min(cx+innerWidth-8-r.right,cx+(Math.random()-.5)*340));ny=Math.max(-70,Math.min(70,cy+(Math.random()-.5)*140));k++}while(k<12&&gap(e,{left:r.left+nx-cx,right:r.right+nx-cx,top:r.top+ny-cy,bottom:r.bottom+ny-cy})<110);
+cx=nx;cy=ny;sb.style.transform="translate("+cx+"px,"+cy+"px)";mood("shocked",1500);say(SP.chase[dodge-1],1);if(dodge===3)setTimeout(()=>mood("annoyed",8000),1600)}
+else{sb.style.transform="none";cx=cy=0;say("Fine. You win.",1)}},{passive:true});
+sb.addEventListener("click",()=>{const r=Object.values(S.r[day]||{}).reduce((s,o)=>s+Object.keys(o).length,0),w=Object.keys(S.w[day]||{}).length;
+$("status").textContent="Saved: "+r+" ratings, "+w+" waste reports for "+day;clearTimeout(st);st=setTimeout(()=>$("status").textContent="",3500);mood("loving",3000);say(pick(SP.sub),1)});
+
+/* ---------- Hire or Fire: Tom (candidate) vs Zippy of QuickBite (interviewer) ---------- */
+const GK="hostel_mess_interview_v1";let rec={w:0,l:0};try{rec=Object.assign(rec,JSON.parse(localStorage.getItem(GK)||"{}"))}catch(e){}
+/* [question, witty, safe, cringe, hard?] */
+const GQ=[["Why should we hire you over a toaster?","The toaster only toasts bread. I toast a whole hostel’s dinner ratings.","I’m reliable, hardworking and I rarely overheat.","Toasters never leave dal at room temperature. I do."],
+["Where do you see yourself in 5 minutes?","Lunch. Preferably one that isn’t soggy.","Growing with the company and learning new skills.","Hopefully somewhere you’re not asking me questions."],
+["What is your biggest weakness?","Extra curd. I can’t say no, and neither can the mess.","I’m a perfectionist who works too hard.","Deadlines, and also standing up."],
+["Our app delivers in 10 minutes. Your mess takes 40 for rotis. Thoughts?","Rotis are art. Art takes time and a very patient warden.","I’d review the process and find ways to improve.","Delivery is for people who can’t walk 40 metres."],
+["How do you handle criticism?","I turn it into 1-star ratings, then a 5-star apology.","I listen carefully and use it to improve.","I cry quietly into my lid."],
+["Tell me about a time you worked under pressure.","Exam week. Mess closes at 9:30. I had four minutes. I made it.","I prioritised tasks and stayed calm under deadlines.","I once panicked and ate three samosas."],
+["Our delivery fee is ₹49 and your board is free. What is the catch?","The catch is the dal. Only we know how to survive it.","Our value is community feedback, not fees.","There is no catch. Please don’t investigate.",1],
+["Rate your teamwork from one to ten, then explain the minus sign.","Eleven. The minus is for whoever took the last gulab jamun.","Eight. I collaborate well and want to improve.","Ten. I’m a team of one.",1],
+["Why did you leave your last job as a lunch box?","Too many tiers, not enough respect.","I wanted new challenges and more growth.","My last boss kept slamming me on tables.",1],
+["Convince me that a hostel mess board is a real business.","It has daily users, real data and 200 hungry stakeholders.","It solves a real problem for students and staff.","Sir, it’s a website with stars. Please hire me.",1]];
+const GR={w:["Hm. That was actually good.","Okay, that was quick. I hate it.","Ha! Don’t tell HR I laughed."],s:["Fine. Boring, but fine.","Noted. Zero sparkle.","Safe, like a locked tiffin."],c:["Yikes. HR is writing that down.","Did you just say that out loud?","I’ll pretend I didn’t hear that."],t:["Silence? Bold strategy.","Time’s up. The toaster answered faster."],x:["Did the candidate just interview ME?!","Wait, who is interviewing who here?"]};
+const CQ=["Where do YOU see QuickBite in 5 minutes? Besides in my reviews?","Why does your app charge ₹49 to carry one roti?","How many of your riders know where the hostel gate is?"];
+const DF={easy:{t:14,c:15,w:30,s:12},normal:{t:10,c:20,w:25,s:10},hard:{t:7,c:25,w:20,s:8}};
+const RV={smug:{b:[-8,0],h:5,m:"M34 76q12 9 26-3",c:"#a3e635"},annoyed:{b:[0,0],h:8,m:"M36 78h22",c:"#a3e635"},furious:{b:[22,-22],h:8,m:"M34 82q13-11 26 0",c:"#ff7a5c"},beaten:{b:[-20,20],h:3,m:"M34 80q6-4 12 0t13 0",c:"#9ca3af"}};
+let uid=0;
+function rivalSVG(k){const o=RV[k]||RV.smug,cl=document.body.classList,E=cl.contains("era-1999")?"99":cl.contains("era-2010")?"10":cl.contains("era-2077")?"77":"",u="rg"+(++uid);
+let defs="",bf="#5b21b6",bs="#2e1065",sf="#1e1b4b",ss="none",bc="#e9d5ff",ms="#e9d5ff",rx=16,base='fill="#a3e635"',ex="",at="",c=o.c;
+if(E==="99"){bf="#d8d0b8";bs="#000";sf="#0a0a0a";ss="#808080";rx=0;bc=c;ms="#000";base='fill="#808080" stroke="#000" stroke-width="2"';ex='<rect x="58" y="84" width="20" height="3" fill="#000"/>';at=' shape-rendering="crispEdges"'}
+else if(E==="10"){defs='<defs><linearGradient id="'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#6d28d9"/><stop offset=".51" stop-color="#4c1d95"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>';bf="url(#"+u+")";sf="#150f33";ex='<ellipse cx="47" cy="30" rx="34" ry="8" fill="#fff" opacity=".35"/>';base='fill="#fb923c" stroke="#9a3412" stroke-width="2"'}
+else if(E==="77"){bf="#0a0a1a";bs="#ff2bd6";sf="#000";ss="#00e5ff";bc=ms="#00ffd5";rx=6;base='fill="none" stroke="#00e5ff" stroke-width="2"';at=' style="filter:drop-shadow(0 0 5px #ff2bd6)"';c=c==="#a3e635"?"#00ffd5":c==="#ff7a5c"?"#ff3860":c}
+const s='stroke="'+bc+'" stroke-width="3" stroke-linecap="round"',eyes=E==="99"?'<rect x="27" y="'+(50-o.h)+'" width="14" height="'+(o.h*2)+'" fill="'+c+'"/><rect x="53" y="'+(50-o.h)+'" width="14" height="'+(o.h*2)+'" fill="'+c+'"/>':'<ellipse cx="34" cy="50" rx="7" ry="'+o.h+'" fill="'+c+'"/><ellipse cx="60" cy="50" rx="7" ry="'+o.h+'" fill="'+c+'"/>';
+return '<svg viewBox="0 0 94 112" width="104" height="124"'+at+' role="img" aria-label="Zippy, the QuickBite interviewer">'+defs+'<path d="M47 22V10" stroke="'+bs+'" stroke-width="4"/><circle cx="47" cy="8" r="6" fill="'+c+'"/><rect x="8" y="22" width="78" height="70" rx="'+rx+'" fill="'+bf+'" stroke="'+bs+'" stroke-width="3"/>'+ex+'<rect x="16" y="32" width="62" height="32" rx="'+(rx?10:0)+'" fill="'+sf+'"'+(ss!=="none"?' stroke="'+ss+'" stroke-width="2"':'')+'/>'+eyes+'<path d="M26 39h16" '+s+' transform="rotate('+o.b[0]+' 34 39)"/><path d="M52 39h16" '+s+' transform="rotate('+o.b[1]+' 60 39)"/><path d="'+o.m+'" stroke="'+ms+'" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="24" y="95" width="46" height="12" rx="'+(rx?6:0)+'" '+base+'/></svg>'}
+window.rivalSVG=rivalSVG;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let dif="normal",G=null;
+const rk={rv0:"smug",rv:"smug",rv1:"smug"};const rival=k=>{rk.rv=k;$("rv").innerHTML=rivalSVG(k)};
+function show(s){["start","play","end"].forEach(k=>{$("g-"+k).hidden=k!==s})}
+function recTxt(){$("recd").textContent="Record: "+rec.w+" hired, "+rec.l+" rejected";$("eotm").hidden=!rec.w}
+function updM(){$("cn").textContent=G.c;$("cb").style.width=G.c+"%";$("pn").textContent=G.p;$("pb").style.width=G.p+"%";$("stt").textContent="Combo "+G.st+"/3. Counter-Question: "+(G.w2>=2?"ready":G.w2+"/2 witty replies")}
+function tick(){$("tb").style.width=Math.max(0,G.left/G.D.t*100)+"%";$("tn").textContent=Math.ceil(Math.max(0,G.left))+"s"}
+function tmood(){setMood(G.c>60?"happy":G.c>30?"nervous":"panicking")}
+function gStart(){const D=DF[dif];let q=shuf(GQ.filter(x=>!x[4]||dif!=="easy"));if(dif==="hard")q.sort((a,b)=>(b[4]||0)-(a[4]||0));G={D,q,i:0,c:100,p:100,st:0,w2:0,n:0,busy:true};show("play");seat(true);updM();rival("smug");tmood();ask()}
+function ask(){const Q=G.q[G.i%G.q.length];G.n++;$("rl").textContent="";$("ops").innerHTML="";$("qt").textContent="";G.left=G.D.t;tick();let k=0;
+G.ty=setInterval(()=>{k++;$("qt").textContent=Q[0].slice(0,k);if(k>=Q[0].length){clearInterval(G.ty);showOps(Q)}},28)}
+function showOps(Q){G.busy=false;$("ops").innerHTML=shuf([["w",Q[1]],["s",Q[2]],["c",Q[3]]]).map(r=>'<button class="op" data-act="op" data-k="'+r[0]+'">'+esc(r[1])+"</button>").join("")+'<button class="op su" data-act="op" data-k="x"'+(G.w2>=2?"":" disabled")+">Counter-Question"+(G.w2>=2?" (hits hard!)":" (unlocks after 2 witty replies)")+"</button>";
+G.iv=setInterval(()=>{if(tab!=="game")return;G.left-=.1;tick();if(G.left<=0)answer("t")},100)}
+function answer(k,txt){if(!G||G.busy)return;G.busy=true;clearInterval(G.iv);const D=G.D;let pd=0,cd=0,extra="";
+if(k==="w"){G.st++;G.w2++;pd=D.w;if(G.st>=3){pd*=2;G.st=0;extra=" COMBO, double damage!"}}
+else if(k==="s"){G.st=0;pd=D.s}else if(k==="c"){G.st=0;cd=D.c}else if(k==="t"){G.st=0;cd=15}else{G.w2=0;pd=40}
+G.p=Math.max(0,G.p-pd);G.c=Math.max(0,G.c-cd);updM();$("rl").textContent="Zippy: "+pick(GR[k])+extra;
+$(pd?"pw":"cw").classList.add("hit");setTimeout(()=>{$("pw").classList.remove("hit");$("cw").classList.remove("hit")},550);
+rival(G.p>60?"smug":G.p>30?"annoyed":"furious");say(k==="t"?"Um… I… was thinking.":txt,1);
+if(k==="w"||k==="x"){setMood("loving",1300);setTimeout(()=>G&&tmood(),1400)}else tmood();
+if(G.p<=0)setTimeout(()=>end(true),1500);else if(G.c<=0)setTimeout(()=>end(false),1500);else setTimeout(next,2000)}
+function seat(on){if(on){$("ts").appendChild(tom);tom.classList.add("in")}else{tom.classList.remove("in");document.body.appendChild(tom)}}
+function next(){if(!G)return;G.i++;if(G.i%G.q.length===0)G.q=shuf(G.q);ask()}
+function end(win){clearInterval(G.iv);clearInterval(G.ty);if(win)rec.w++;else rec.l++;try{localStorage.setItem(GK,JSON.stringify(rec))}catch(e){}recTxt();
+$("et").textContent=win?"YOU’RE HIRED!":"We’ll get back to you…";
+$("es").textContent=win?"Zippy’s patience hit zero after "+G.n+" questions. "+(rec.w===1?"Employee of the Month badge unlocked on the main page!":"Another win for Tiffin Tom."):"Tom’s confidence ran out after "+G.n+" questions. Chin up, there’s always a rematch.";
+rk.rv1=win?"beaten":"smug";$("rv1").innerHTML=rivalSVG(rk.rv1);setMood(win?"loving":"yuck",4000);show("end");seat(false);G=null}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-act]");if(!x)return;const a=x.dataset.act;
+if(a==="dif"){dif=x.dataset.v;document.querySelectorAll("#dfs .chip").forEach(c=>c.classList.toggle("on",c===x))}
+else if(a==="gstart")gStart();
+else if(a==="op"&&G&&!G.busy){const k=x.dataset.k;answer(k,k==="x"?pick(CQ):x.textContent)}});
+recTxt();$("rv0").innerHTML=rivalSVG("smug");
+document.addEventListener("click",e=>{const x=e.target.closest("[data-act=era]");if(x)setEra(x.dataset.v)});
+let sE="now";try{sE=localStorage.getItem(EK)||"now"}catch(e){}
+setEra(sE,true);
+
+/* ---------- New moods (Drop 5 + 6) ---------- */
+Object.assign(MO,{neutral:{l:"Neutral",b:[0,0,0,0],lid:.12,m:"M51 85H69",f:"none",ck:.2,a:"bounce"},sad:{l:"Sad",b:[-16,-1,16,-1],lid:.3,m:"M48 90Q60 80 72 90",f:"none",ck:0,a:"wig"},scared:{l:"Scared",b:[-12,-7,12,-7],lid:0,m:"M49 86Q54 80 60 86T71 86",f:"none",ck:.1,a:"shake"}});
+Object.assign(L,{neutral:{click:["Click noted. Average day, average dal.","Okay, clicked. Not bad, not great."],type:["Typing. Sure. Why not.","Go on, I’m listening. Mostly."],hover:["Hello. I’m feeling about a three-point-eight.","Mid mood, mid menu. How are you?"],img:["That plate looks… acceptable.","A solid three-and-a-bit star picture."],bottom:["The bottom of the page. Fine scenery.","Scrolled all the way down. Respectable."],copy:["Copied. Hope it helps.","Ctrl+C. Neutral approval."],dbl:["Double-click. Moderately interesting.","Two clicks. I’ll allow it."],resize:["Window resized. Still fine.","Different shape, same me."]},
+sad:{click:["Click. Another one for the sad pile.","Even the buttons look gloomy today."],type:["Be gentle in your notes, please.","Typing sadly together."],hover:["Oh, you noticed me. That’s nice.","I’m a little blue. Steel blue."],img:["Pretty plate. Doesn’t cheer me up though.","Even the picture looks sad."],bottom:["Bottom reached. Same view, still sad.","Down here, even the roti is limp."],copy:["Copying the menu? At least someone wants it.","Take the menu. Take my hope, too."],dbl:["Double-click. Even my sigh is doubled.","Twice the clicks, same sadness."],resize:["Resizing won’t fix my mood.","The window shrinks, so does my morale."]}});
+FB.scared="nervous";
+
+/* ---------- Drop 5: The Feedback Ledger ---------- */
+const FBRAW=["III;1796235900;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLW93bC8xMjA=;Used it at 2 AM. It judged me silently. Still useful.",
+"IV;1795870800;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLW1vbS8xMjA=;My mom found this site. Now she uses it more than me.",
+"V;1796262600;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLWJvc3MvMTIw;Found what I needed faster than my excuses.",
+"II;1795967100;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLXNwaW4vMTIw;.won sdneirf tseb era I dna rennips gnidaol ehT",
+"V;1796112600;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLWVuZW15LzEyMA==;Recommended it to my enemies. Now they're productive."];
+function rom(s){const v={I:1,V:5,X:10};let n=0;s=s.trim().toUpperCase();for(let i=0;i<s.length;i++){const a=v[s[i]]||0,b=v[s[i+1]]||0;n+=a<b?-a:a}return n}
+function b64(s){try{const u=atob(s.trim());return/^https:\/\//.test(u)?u:""}catch(e){return""}}
+function fixRev(t){t=t.trim();return(/^[.!?]/.test(t)&&!/[.!?]$/.test(t))?t.split("").reverse().join(""):t}
+const istDate=ts=>new Date(ts*1000).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true})+" IST";
+const FBD=FBRAW.map((l,i)=>{const p=l.split(";");return{r:rom(p[0]),ts:+p[1],photo:b64(p[2]),text:fixRev(p.slice(3).join(";")),i}}).sort((a,b)=>b.ts-a.ts);
+const FBAVG=FBD.reduce((s,c)=>s+c.r,0)/FBD.length;
+function reactTo(c){const t=c.text;
+if(/2 AM|judged/i.test(t))return"I only judge in silence. It is my love language.";
+if(/mom/i.test(t))return"Hi Mom! Please rate the paneer too.";
+if(/excuses/i.test(t))return"Faster than excuses? That is a new world record.";
+if(/spinner/i.test(t))return"The spinner and I go round and round together.";
+if(/enem/i.test(t))return"Productive enemies? Evil genius move.";
+return c.r>=4?"Aww, thank you!":c.r===3?"Fair enough.":"Ouch. Noted."}
+const fbMood=a=>a>=4?"happy":a>=3?"neutral":"sad";
+const fbAvatar=(c)=>{const seed=((c.photo.split("/seed/")[1]||"").split("/")[0]||"user").split("-").pop(),h=(c.i*67+20)%360;return"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="hsl('+h+' 55% 38%)"/><text x="24" y="31" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="sans-serif">'+seed.charAt(0).toUpperCase()+"</text></svg>")};
+const starsHTML=(v,cls)=>'<span class="sb '+(cls||"")+'" role="img" aria-label="'+(Math.round(v*10)/10)+' out of 5 stars"><span class="sb-f" style="--p:'+(v/5*100)+'%" aria-hidden="true">★★★★★</span><span aria-hidden="true">★★★★★</span></span>';
+function renderFeedback(){$("fbavg").textContent=FBAVG.toFixed(1);$("fbstars").setAttribute("aria-label","Average "+FBAVG.toFixed(1)+" out of 5 stars");$("fbfill").parentElement.style.setProperty("--p","0%");$("fbfill").style.setProperty("--p",(FBAVG/5*100)+"%");$("fbbar").style.width=(FBAVG/5*100)+"%";$("fbcnt").textContent="Based on "+FBD.length+" reviews, newest first";
+$("fblist").innerHTML=FBD.map(c=>'<article class="card fbc" data-fb="'+c.i+'"><img class="av" src="'+esc(c.photo||fbAvatar(c))+'" alt="Profile photo of reviewer '+(c.i+1)+'" width="52" height="52"><div><div class="fbh">'+starsHTML(c.r,"sm")+'<b>'+c.r+'/5</b><span class="mut">'+istDate(c.ts)+'</span></div><p class="fbt">'+esc(c.text)+'</p><p class="tomr"><b>Tiffin Tom:</b> '+esc(reactTo(c))+"</p></div></article>").join("")}
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("av")&&!t.dataset.fx){t.dataset.fx=1;const c=FBD.find(x=>x.i==t.closest("[data-fb]").dataset.fb);if(c)t.src=fbAvatar(c)}},true);
+let fbLast=-1;document.addEventListener("mouseover",e=>{const a=e.target.closest&&e.target.closest(".fbc");if(!a||TR)return;const i=+a.dataset.fb;if(i===fbLast)return;fbLast=i;const c=FBD.find(x=>x.i===i);if(c)say(reactTo(c))});
+function fbEnter(){const m=fbMood(FBAVG);setMood(m);fbLast=-1;say("Average "+FBAVG.toFixed(1)+" out of 5. "+(m==="happy"?"People love me!":m==="neutral"?"Not bad, not great.":"Oh dear, that hurts."),1)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act=tab]");if(!b||TR)return;if(b.dataset.v==="feedback")fbEnter();else if(cur==="neutral"||cur==="sad")mood("happy")});
+renderFeedback();
+
+/* ---------- Drop 6: Hostile Takeover (QuickBite strikes back) ---------- */
+const PLEA=["Help! QuickBite locked me in!","Please, somebody free me!","They stole my lid! Help!","Psst… the padlock is loose. Click it 3 times, or type LADLE."],WHISP=["Psst… type LADLE anywhere. Quick!","Psst… click the padlock three times!"],PADL=["It’s loosening! Two more clicks!","One more click! Harder!"],TK0="Wait… what is happening?! HELP!";
+PLEA.concat(WHISP,PADL,[TK0]).forEach(x=>PLS.add(x));
+let TK=null,tkDone=false,lkc=0,kbuf="";
+const rmo=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function crackIn(el,delay,dur){const cs=getComputedStyle(el);let pos=null;if(cs.position==="static"){pos=el.style.position;el.style.position="relative"}
+const c=document.createElement("span");c.className="crk";c.innerHTML='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="46,0 52,9 43,15 55,23 46,31 53,40" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><polyline points="46,0 52,9 43,15 55,23 46,31 53,40" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/><polyline points="52,9 66,12 72,6M43,15 30,20 22,18M55,23 68,28" fill="none" stroke="#111" stroke-width="1.5"/></svg>';el.appendChild(c);
+const a=c.animate([{opacity:0},{opacity:1}],{duration:dur,delay:delay,fill:"both"});TK.crk.push({el,c,a,pos})}
+function breakFrames(t,el){const r=el.getBoundingClientRect(),dy=Math.max(200,innerHeight-r.top+160),sx=(Math.random()<.5?-1:1);
+if(t==="tilt")return[{transform:"none",transformOrigin:"0 0"},{transform:"rotate(-2deg)",transformOrigin:"0 0"},{transform:"rotate(-1deg)",transformOrigin:"0 0"},{transform:"rotate(-8deg) translateY(10px)",transformOrigin:"0 0"}];
+if(t==="fall")return[{transform:"none",opacity:1},{transform:"translate(-4px,2px) rotate(-2deg)",opacity:1,offset:.18},{transform:"translate(4px,-2px) rotate(2deg)",opacity:1,offset:.32},{transform:"translate("+sx*40+"px,"+dy+"px) rotate("+sx*35+"deg)",opacity:.95,easing:"cubic-bezier(.5,0,1,.6)"}];
+return[{transform:"none"},{transform:"translate(-7px,2px) rotate(-1deg)"},{transform:"translate(7px,-2px) rotate(1deg)"},{transform:"translate(-5px,3px) rotate(-1.5deg)"},{transform:"translate(5px,0) rotate(1deg)"},{transform:"translate(0,4px) rotate(-3deg)"}]}
+function startTakeover(){if(tkDone||TR)return;if(BG){setTimeout(startTakeover,2000);return}if(G&&tab==="game"){setTimeout(startTakeover,8000);return}
+tkDone=true;TR=true;lkc=0;kbuf="";scrollTo(0,0);document.documentElement.classList.add("hx");TK={list:[],crk:[],busy:false};
+const T=[["h1","shake"],["#serving","crack"],[".tmx","fall"],[".tabs","tilt"],["#dateline","fall"],["#daytitle","shake"],["#days","tilt"],["#meals .meal:nth-child(1)","crack"],["#meals .meal:nth-child(2)","fall"],["#tab-campus .card:nth-child(1)","tilt"],["#tab-feedback #fbsum","shake"],["#tab-stats .card","tilt"]];
+const els=T.map(x=>[document.querySelector(x[0]),x[1]]).filter(x=>x[0]&&x[0].offsetParent!==null&&x[0].getBoundingClientRect().top<innerHeight);
+const rm=rmo(),D=rm?1:3500,S=rm?0:1500;
+els.forEach((x,i)=>{const el=x[0],dl=els.length>1?S*i/(els.length-1):0;el.style.willChange="transform";const a=el.animate(breakFrames(x[1],el),{duration:D,delay:dl,fill:"both",easing:"ease-in-out"});TK.list.push({el,a});if(x[1]==="crack")crackIn(el,dl+D*.4,rm?1:900)});
+setTimeout(()=>{if(!TR)return;lastT=0;const cg=document.createElement("div");cg.className="cage";cg.id="cage";cg.innerHTML='<button class="lk" id="lk" type="button" aria-label="Padlock on Tiffin Tom’s cage">🔒</button>';$("an").appendChild(cg);TK.cage=cg;
+if(!rmo())cg.animate([{transform:"translateY(-160px)",opacity:0},{transform:"none",opacity:1}],{duration:500,easing:"cubic-bezier(.3,1.4,.6,1)"});
+mood("scared");say(TK0,1)},rm?50:D*.6);
+setTimeout(()=>{if(!TR)return;const b=document.createElement("div");b.className="rvb";b.id="rvb";b.setAttribute("role","region");b.setAttribute("aria-label","QuickBite takeover notice");
+b.innerHTML='<div class="rvm" id="rvbm">'+rivalSVG("smug")+'</div><div><b class="rvn">QuickBite</b><p class="rvt">“Don’t worry, we fixed it.”</p><p class="rvs">Faster than a 40-minute roti. Tiffin Tom’s board: five stars for the dal, zero for speed.</p><p class="rvh">Psst: Tom whispers if you hover over him.</p><span class="sr">Tiffin Tom is locked in a cage. To rescue him, type the word LADLE, or click the padlock on his cage three times.</span></div>';document.body.appendChild(b);TK.rv=b;
+if(!rmo())b.animate([{transform:"translateY(140%)",opacity:0},{transform:"none",opacity:1}],{duration:600,easing:"cubic-bezier(.2,1,.3,1)"})},rm?100:5000);
+let pi=0;TK.pl=setInterval(()=>{if(TR){say(PLEA[pi++%PLEA.length],1)}},4200)}
+window.startTakeover=startTakeover;
+function rescue(){if(!TR||!TK||TK.busy)return;TK.busy=true;clearInterval(TK.pl);const K=TK;
+K.list.concat(K.crk).forEach(o=>{o.a.updatePlaybackRate(-2.2);o.a.play()});
+if(K.rv){$("rvbm").innerHTML=rivalSVG("beaten");if(!rmo())K.rv.animate([{transform:"none",opacity:1},{transform:"translateY(60px) scale(.85)",opacity:0}],{duration:700,delay:700,fill:"forwards"})}
+if(K.cage&&!rmo())K.cage.animate([{transform:"none",opacity:1},{transform:"translateY(-140px)",opacity:0}],{duration:700,fill:"forwards"});
+TR=false;lastT=0;mood("happy");say("FREE! Thank you! Everything is back in place.",1);
+const done=()=>{K.list.forEach(o=>{o.a.cancel();o.el.style.willChange=""});K.crk.forEach(o=>{o.a.cancel();o.c.remove();if(o.pos!==null)o.el.style.position=o.pos});if(K.rv)K.rv.remove();if(K.cage)K.cage.remove();document.documentElement.classList.remove("hx");TK=null};
+Promise.all(K.list.concat(K.crk).map(o=>o.a.finished)).then(()=>setTimeout(done,1300)).catch(done)}
+window.rescueTom=rescue;
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#lk")){if(!TR)return;lkc++;if(lkc>=3)rescue();else say(PADL[lkc-1],1)}});
+document.addEventListener("keydown",e=>{if(!TR||e.key.length!==1)return;kbuf=(kbuf+e.key.toLowerCase()).slice(-5);if(kbuf==="ladle")rescue()});
+setTimeout(startTakeover,30000+Math.random()*30000);
+
+/* ---------- Init ---------- */
+$("dateline").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
+const dark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+$("theme").textContent=dark()?"Light mode":"Dark mode";
+$("theme").onclick=()=>{const d=dark();document.documentElement.dataset.theme=d?"light":"dark";$("theme").textContent=d?"Dark mode":"Light mode"};
+$("ccat").innerHTML=CATS.map(c=>"<option>"+c+"</option>").join("");
+$("notices").innerHTML=NOTICES.map(n=>'<div class="nt">'+esc(n)+"</div>").join("");
+$("contacts").innerHTML=CONTACTS.map(c=>'<a class="ct" href="tel:'+c[1]+'"><span>'+c[0]+"</span><b>"+c[1]+"</b></a>").join("");
+const sv=serving();setInterval(serving,30000);renderMenu();renderCampus();blink();activity();
+if(sv){mood("hungry");say("Smells like "+sv+"! Go eat while it’s hot.",1)}else mood("happy");
+
+/* ---------- Drop 7: The Bouncer ---------- */
+const BQ=[["I’m made of steel, I have a lid but no head, and I carry your dinner in tiers. What am I?",["tiffin","tiffin box","tiffin carrier","dabba","lunch box","lunchbox"]],
+["You stand in me twice a day, and I move slower than the warden’s mood. What am I?",["queue","line","mess queue","lunch queue","dinner queue"]],
+["I’m yellow, I’m served daily, and I’m either thin as water or thick as cement. What am I?",["dal","daal","dal tadka"]],
+["I’m round and flat, I puff up when hot, and I vanish before you reach the counter. What am I?",["roti","rotis","chapati","chapatti","phulka"]],
+["I’m a sweet brown ball floating in syrup, and someone always takes the last one. What am I?",["gulab jamun","gulabjamun","jamun","gulab jamuns"]],
+["Fill in the blank: Hostel Mess ____. It’s where you rate the food.",["board","mess board","hostel mess board"]]];
+const BWRONG=["Nope. Even the toaster knew that one.","Wrong! My lid is raised in disappointment.","Try again. The dal believes in you more than I do.","That’s not it. Did you skip breakfast?","Incorrect. Security is not impressed.","Bzzt! Bring me a better answer."],BWELC=["Correct! Welcome in. Mind the hot dal.","You may pass. Plates are on the left."];
+let bi=-1,bq=null,bw=0,bUntil=0,bIv=0;
+const bnorm=s=>s.toLowerCase().replace(/[^a-z\s]/g," ").replace(/\b(a|an|the)\b/g," ").replace(/\s+/g," ").trim();
+function bAsk(){let i;do{i=Math.floor(Math.random()*BQ.length)}while(i===bi);bi=i;bq=BQ[i];$("gq").textContent=bq[0]}
+function bTick(){const s=Math.ceil((bUntil-Date.now())/1000);if(s<=0){clearInterval(bIv);bIv=0;bw=0;$("ga").disabled=$("gb").disabled=false;$("gl").textContent="";$("gm").textContent="Fine. New riddle. Don’t waste it.";bAsk();lastT=0;mood("happy");say("Lockout over. New riddle, same me.",1);$("ga").focus();return}$("gl").textContent="Locked out. Try again in "+s+"s"}
+function bOpen(){clearInterval(bIv);bIv=0;$("ga").disabled=$("gb").disabled=true;$("gl").textContent="";$("gm").textContent="Correct! Stepping aside…";lastT=0;mood("loving",3000);say(pick(BWELC),1);
+const rm=rmo();$("gts").classList.add("open");const a=tom.animate([{transform:"none"},{transform:"translateX(-130px) rotate(-8deg)"}],{duration:rm?1:600,fill:"forwards",easing:"ease-out"});
+setTimeout(()=>{a.cancel();tom.classList.remove("in");document.body.appendChild(tom);const g=$("gate");document.querySelector(".wrap").inert=false;BG=false;g.animate([{opacity:1},{opacity:0}],{duration:rm?1:400,fill:"forwards"}).finished.then(()=>g.remove(),()=>g.remove());activity()},rm?100:1800)}
+(function(){const g=document.createElement("div");g.id="gate";g.setAttribute("role","dialog");g.setAttribute("aria-modal","true");g.setAttribute("aria-labelledby","gtl");
+g.innerHTML='<div class="gbox"><p class="gtag">Hostel Mess Board · Security</p><h2 id="gtl">Halt! Answer to enter.</h2><div class="gts" id="gts"></div><p class="gq" id="gq"></p><form id="gf" autocomplete="off"><label for="ga" class="sr">Your answer</label><input id="ga" placeholder="Type your answer" autocomplete="off"><button class="btn" id="gb" type="submit">Answer</button></form><p class="gm" id="gm" role="status" aria-live="polite"></p><p class="gl" id="gl" role="timer" aria-live="off"></p></div>';
+document.body.appendChild(g);BG=true;document.querySelector(".wrap").inert=true;tom.classList.add("in");$("gts").appendChild(tom);bAsk();
+$("gf").addEventListener("submit",e=>{e.preventDefault();if(!BG||bIv)return;const a=bnorm($("ga").value);if(!a){$("ga").focus();return}
+if(bq[1].includes(a)){bOpen();return}
+bw++;$("ga").value="";
+if(bw>=3){bUntil=Date.now()+15000;$("ga").disabled=$("gb").disabled=true;$("gm").textContent="Three strikes! Security is taking 15 seconds off from you.";lastT=0;mood("annoyed",15000);say("Three strikes! Out you go for 15 seconds.",1);bTick();bIv=setInterval(bTick,250)}
+else{const l=pick(BWRONG);$("gm").textContent=l+" ("+(3-bw)+" attempt"+(3-bw===1?"":"s")+" left)";mood("annoyed",1500);say(l,1);$("ga").focus()}});
+lastT=0;mood("happy");say("Halt! Nobody enters the mess without answering my riddle.",1);setTimeout(()=>$("ga").focus(),60)})();
+</script>
+</body>
+</html>
